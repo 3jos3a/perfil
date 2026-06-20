@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil Integrado — PERFIL v1.1</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf7f2;--warm-white:#fff9f4;--sand:#ede8e0;--sand-dark:#d9d2c5;--terracotta:#c4714a;--terracotta-light:#e8a882;--terracotta-pale:#f5e6dc;--sage:#7a9e8a;--sage-light:#c5dcd0;--sage-pale:#eaf3ee;--sky:#7ba7c4;--sky-pale:#e4f0f7;--gold:#c9a84c;--gold-pale:#f7f0de;--rose:#c47a7a;--rose-pale:#f5e6e6;--lavender:#9b8ec4;--lavender-pale:#f0eef8;--ink:#2c2420;--ink-medium:#5a4e48;--ink-light:#9e8e86;--shadow-soft:0 2px 12px rgba(44,36,32,.08);--shadow-hover:0 8px 32px rgba(44,36,32,.14);--radius:16px;--radius-sm:10px}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Nunito,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.6;min-height:100vh}.screen{display:none;min-height:100vh;padding:24px 16px}.screen.active{display:flex;flex-direction:column;align-items:center}#screen-wizard,#screen-result{padding:0}.home-hero{width:100%;max-width:680px;text-align:center;padding:48px 0 30px;animation:fadeUp .4s ease}.app-badge{display:inline-flex;background:var(--terracotta-pale);color:var(--terracotta);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:20px;margin-bottom:20px}.app-title{font-family:'DM Serif Display',serif;font-size:clamp(2.1rem,7vw,3.25rem);line-height:1.1;margin-bottom:12px}.app-title span{color:var(--terracotta);font-style:italic}.app-subtitle{color:var(--ink-medium);max-width:500px;margin:0 auto 28px}button{font-family:Nunito,sans-serif}.btn-primary,.btn-secondary,.btn-ghost{border:none;cursor:pointer;transition:.2s;text-decoration:none}.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--terracotta);color:#fff;font-size:15px;font-weight:800;padding:14px 26px;border-radius:50px;box-shadow:0 4px 16px rgba(196,113,74,.3)}.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(196,113,74,.38)}.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink-medium);font-size:14px;font-weight:700;padding:10px 18px;border-radius:50px;border:2px solid var(--sand-dark)}.btn-secondary:hover{background:var(--sand);color:var(--ink)}.btn-ghost{background:transparent;color:var(--ink-light);font-size:13px;font-weight:700;padding:8px 12px;border-radius:8px}.btn-ghost:hover{background:var(--sand);color:var(--ink)}.analyses-section{width:100%;max-width:680px}.section-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-light);margin:12px 4px;display:flex;justify-content:space-between;align-items:center}.analysis-card{background:var(--warm-white);border:1.5px solid var(--sand);border-radius:var(--radius);padding:18px 20px;margin-bottom:10px;cursor:pointer;transition:.2s;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow-soft)}.analysis-card:hover{border-color:var(--terracotta-light);box-shadow:var(--shadow-hover);transform:translateY(-1px)}.analysis-card-avatar{width:44px;height:44px;border-radius:50%;background:var(--terracotta-pale);color:var(--terracotta);font-family:'DM Serif Display',serif;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.analysis-card-info{flex:1;min-width:0}.analysis-card-name{font-weight:800}.analysis-card-meta{font-size:12px;color:var(--ink-light);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap}.badge{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:20px}.badge-complete{background:var(--sage-pale);color:var(--sage)}.badge-partial{background:var(--gold-pale);color:var(--gold)}.btn-icon{width:32px;height:32px;border-radius:8px;border:none;cursor:pointer;background:transparent;color:var(--ink-light);font-size:16px}.btn-icon:hover{background:var(--sand);color:var(--ink)}.btn-icon.danger:hover{background:var(--rose-pale);color:var(--rose)}.empty-state{text-align:center;padding:48px 24px;color:var(--ink-light)}.empty-icon{font-size:48px;margin-bottom:14px;opacity:.55}.modal-overlay{display:none;position:fixed;inset:0;background:rgba(44,36,32,.42);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;padding:16px}.modal-overlay.open{display:flex}.modal{background:var(--warm-white);border-radius:var(--radius);padding:28px 24px;width:100%;max-width:450px;box-shadow:0 24px 64px rgba(44,36,32,.2)}.modal h3{font-family:'DM Serif Display',serif;font-size:1.45rem;margin-bottom:8px}.modal p{color:var(--ink-medium);font-size:14px;margin-bottom:18px}.input-group{margin-bottom:16px}.input-group label,.field-label{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-light);margin-bottom:6px}input,select,textarea{width:100%;padding:12px 14px;border:2px solid var(--sand);border-radius:var(--radius-sm);font-family:Nunito,sans-serif;font-size:15px;color:var(--ink);background:var(--cream);outline:none;transition:.2s}input:focus,select:focus,textarea:focus{border-color:var(--terracotta)}textarea{min-height:90px;resize:vertical}.modal-actions{display:flex;gap:10px;justify-content:flex-end}.wizard-layout{width:100%;max-width:720px;margin:0 auto;display:flex;flex-direction:column;min-height:100vh}.wizard-top{position:sticky;top:0;z-index:10;background:var(--cream);padding:16px 20px 12px;border-bottom:1px solid var(--sand)}.wizard-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px}.wizard-nav-name{font-family:'DM Serif Display',serif;font-size:1.05rem}.progress-track{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.progress-dot{width:7px;height:7px;border-radius:50%;background:var(--sand-dark);transition:.25s}.progress-dot.done{background:var(--terracotta);width:20px;border-radius:4px}.progress-dot.active{background:var(--terracotta-light)}.progress-bar-track{height:3px;background:var(--sand);border-radius:2px;overflow:hidden;margin-top:8px}.progress-bar-fill{height:100%;background:var(--terracotta);border-radius:2px;transition:.35s}.phase-chip{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:var(--gold-pale);color:#a07a20}.wizard-content{flex:1;padding:24px 20px 120px}.step{display:none;animation:fadeUp .3s ease}.step.active{display:block}.step-eyebrow{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--terracotta);margin-bottom:6px}.step-title{font-family:'DM Serif Display',serif;font-size:clamp(1.45rem,4vw,1.9rem);line-height:1.18;margin-bottom:10px}.step-desc{color:var(--ink-medium);font-size:14px;margin-bottom:22px}.note{background:var(--gold-pale);border-radius:var(--radius-sm);padding:10px 14px;font-size:13px;color:var(--ink-medium);display:flex;gap:8px;margin-bottom:14px}.rank-list,.choice-list,.context-grid{display:flex;flex-direction:column;gap:8px}.rank-item,.choice-item,.context-item{background:var(--warm-white);border:2px solid var(--sand);border-radius:var(--radius-sm);padding:14px 16px;display:flex;align-items:flex-start;gap:12px;transition:.2s}.rank-item{align-items:center}.choice-item,.context-item{cursor:pointer}.choice-item:hover,.context-item:hover,.rank-item:hover{border-color:var(--sand-dark);box-shadow:var(--shadow-soft)}.choice-item.selected,.context-item.selected{border-color:var(--terracotta);background:var(--terracotta-pale)}.choice-dot,.context-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--sand-dark);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}.choice-item.selected .choice-dot,.context-item.selected .context-dot{background:var(--terracotta);border-color:var(--terracotta)}.choice-item.selected .choice-dot:after,.context-item.selected .context-dot:after{content:'';width:8px;height:8px;border-radius:50%;background:white}.choice-text{flex:1;font-size:14px;font-weight:600}.context-label{font-weight:700;font-size:14px}.context-sublabel{font-size:12px;color:var(--ink-light);margin-top:2px}.rank-number{width:28px;height:28px;border-radius:50%;background:var(--sand);color:var(--ink-medium);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.rank-item:nth-child(1) .rank-number{background:var(--terracotta);color:white}.rank-item:nth-child(2) .rank-number{background:var(--terracotta-light);color:white}.rank-code{display:none}.rank-text{flex:1;font-size:14px;font-weight:600}.rank-actions{display:flex;gap:4px}.mini-btn{width:27px;height:27px;border:none;border-radius:7px;background:var(--sand);cursor:pointer;color:var(--ink-medium);font-weight:900}.mini-btn:hover{background:var(--sand-dark)}.tie-box{background:var(--sky-pale);border:2px solid var(--sky);border-radius:var(--radius-sm);padding:12px 14px;margin-top:12px}.tie-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}.tie-row label{font-size:13px;font-weight:700}.tie-check{width:auto;accent-color:var(--terracotta)}.scale-section{margin-bottom:18px}.scale-section-title{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-light);padding:8px 12px;background:var(--sand);border-radius:var(--radius-sm);margin-bottom:8px}.scale-item{background:var(--warm-white);border:1.5px solid var(--sand);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:7px}.scale-item-text{font-size:14px;margin-bottom:10px}.scale-buttons{display:flex;gap:6px}.scale-btn{flex:1;padding:8px 4px;border:2px solid var(--sand);border-radius:8px;background:var(--cream);font-size:12px;font-weight:800;color:var(--ink-light);cursor:pointer}.scale-btn.active{border-color:var(--terracotta);background:var(--terracotta-pale);color:var(--terracotta)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:540px){.two-col{grid-template-columns:1fr}}.wizard-footer{position:fixed;bottom:0;left:0;right:0;background:var(--cream);border-top:1px solid var(--sand);padding:14px 20px;z-index:20}.wizard-footer-inner{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;gap:12px}.result-layout{width:100%;max-width:820px;margin:0 auto;padding:0 0 70px}.result-top{position:sticky;top:0;z-index:10;background:var(--warm-white);padding:16px 20px;border-bottom:1px solid var(--sand);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.result-person-info{display:flex;align-items:center;gap:12px}.result-avatar{width:44px;height:44px;border-radius:50%;background:var(--terracotta-pale);color:var(--terracotta);font-family:'DM Serif Display',serif;font-size:18px;display:flex;align-items:center;justify-content:center}.result-name{font-family:'DM Serif Display',serif;font-size:1.15rem}.result-date{font-size:12px;color:var(--ink-light)}.result-body{padding:22px 20px}.result-hero{background:var(--terracotta);border-radius:var(--radius);padding:26px 22px;margin-bottom:16px;color:white}.result-hero-eyebrow{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:8px}.result-hero-title{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,5vw,2.25rem);line-height:1.1}.result-hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.result-pill{background:rgba(255,255,255,.2);font-size:12px;font-weight:800;padding:4px 12px;border-radius:20px}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}@media(max-width:700px){.result-grid{grid-template-columns:1fr}}.result-card,.result-section{background:var(--warm-white);border:1.5px solid var(--sand);border-radius:var(--radius);padding:18px 16px;margin-bottom:12px}.result-card-label{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-light);margin-bottom:8px}.result-card-value{font-family:'DM Serif Display',serif;font-size:1.22rem}.result-card-sub{font-size:12px;color:var(--ink-medium);margin-top:2px}.result-section-title{font-family:'DM Serif Display',serif;font-size:1.13rem;margin-bottom:14px;display:flex;gap:8px;align-items:center}.score-bars{display:flex;flex-direction:column;gap:8px}.score-row{display:flex;align-items:center;gap:10px}.score-label{width:90px;font-size:12px;font-weight:800;color:var(--ink-medium);flex-shrink:0}.score-track{flex:1;height:8px;background:var(--sand);border-radius:4px;overflow:hidden}.score-fill{height:100%;border-radius:4px;background:var(--terracotta)}.score-num{font-size:12px;font-weight:900;width:32px;text-align:right;color:var(--ink-medium)}.flag-item{display:flex;gap:8px;padding:8px 10px;border-radius:8px;font-size:13px;margin-bottom:6px}.flag-none{background:var(--sage-pale);color:var(--sage)}.flag-yellow{background:var(--gold-pale);color:#a07a20}.flag-red{background:var(--rose-pale);color:var(--rose)}.strength-list{display:flex;flex-direction:column;gap:6px}.strength-item{font-size:14px;display:flex;gap:8px}.strength-item:before{content:'✦';color:var(--terracotta);font-size:10px;margin-top:5px}.shadow-item{background:var(--rose-pale);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:8px}.shadow-item-title{font-weight:800;font-size:14px}.shadow-item-desc{font-size:13px;color:var(--ink-medium)}.growth-arrow{display:flex;align-items:center;gap:10px;background:var(--sage-pale);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:8px}.growth-from{font-weight:800;color:var(--rose)}.growth-to{font-weight:800;color:var(--sage)}.practice-item{padding:10px 12px;border-radius:8px;margin-bottom:6px;font-size:13px}.practice-behavioral{background:var(--terracotta-pale)}.practice-relational{background:var(--sky-pale)}.practice-spiritual{background:var(--gold-pale)}.leitura-text{font-size:14px;line-height:1.8;white-space:pre-wrap}.copy-box{background:var(--cream);border:1.5px solid var(--sand);border-radius:var(--radius-sm);padding:14px;max-height:260px;overflow:auto;font-family:monospace;font-size:12px;white-space:pre-wrap;margin-bottom:12px}.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 16px;border-radius:50px;font-size:13px;font-weight:800;z-index:2000;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style></head><body>
+<div id="toast" class="toast"></div>
+<section id="screen-home" class="screen active"><div class="home-hero"><div class="app-badge">PERFIL v1.1 • Fidelity Fix</div><h1 class="app-title">Perfil <span>Integrado</span></h1><p class="app-subtitle">Mapeamento Integrado de Temperamento e Linguagem de Amor. Um único wizard, dois motores independentes e uma convergência cruzada profunda.</p><button class="btn-primary" onclick="openNewModal()">＋ Nova análise</button></div><div class="analyses-section"><div class="section-label"><span>Análises salvas</span><button class="btn-ghost" onclick="clearAll()">Limpar tudo</button></div><div id="analysis-list"></div></div></section>
+<div id="new-modal" class="modal-overlay"><div class="modal"><h3>Nova análise integrada</h3><p>Informe o nome e o modo de aplicação.</p><div class="input-group"><label>Nome</label><input id="new-name" placeholder="Nome da pessoa"></div><div class="input-group"><label>Modo</label><select id="new-mode"><option value="assisted">Assistido — recomendado</option><option value="full">Completo — com PECD e campos qualitativos</option><option value="quick">Rápido — sem C3/C5</option></select></div><div class="modal-actions"><button class="btn-secondary" onclick="closeNewModal()">Cancelar</button><button class="btn-primary" onclick="createAnalysis()">Começar</button></div></div></div>
+<section id="screen-wizard" class="screen"><div class="wizard-layout"><div class="wizard-top"><div class="wizard-nav"><button class="btn-ghost" onclick="saveAndHome()">← Início</button><div><span id="phase-chip" class="phase-chip"></span> <span id="wizard-name" class="wizard-nav-name"></span></div><div id="progress-dots" class="progress-track"></div></div><div class="progress-bar-track"><div id="progress-fill" class="progress-bar-fill"></div></div></div><div id="wizard-content" class="wizard-content"></div><div class="wizard-footer"><div class="wizard-footer-inner"><button id="back-btn" class="btn-secondary" onclick="prevStep()">Voltar</button><button id="next-btn" class="btn-primary" onclick="nextStep()">Continuar</button></div></div></div></section>
+<section id="screen-result" class="screen"><div class="result-layout"><div class="result-top"><div class="result-person-info"><div id="result-avatar" class="result-avatar"></div><div><div id="result-name" class="result-name"></div><div id="result-date" class="result-date"></div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-secondary" onclick="downloadJSON()">Exportar JSON</button><button class="btn-secondary" onclick="openNewModal()">Nova análise</button><button class="btn-ghost" onclick="showScreen('home')">Início</button></div></div><div id="result-body" class="result-body"></div></div></section>
+<script>
+const STORAGE_KEY='perfil_v1_1_analyses';
+const TEMPS = {
+  S: {
+    name: 'Sanguíneo — o Animador',
+    short: 'Sanguíneo',
+    motor: 'Conexão, prazer, aprovação e experiência imediata',
+    vector: 'Expande-se para fora — afeto difusivo que ocupa o espaço exterior e se nutre da interação',
+    axis: { activation: 'Rápida', malleability: 'Alta — contorna oposição, adapta-se ao ambiente' },
+    fear: 'Ser ignorado, rejeitado ou deixado de fora',
+    virtue: 'Fidelidade comprometida e identidade estável',
+    shadowCore: 'Inconsistência e dependência de aprovação',
+    strengths: ['Energia relacional contagiante','Capacidade de criar leveza e hospitalidade','Adaptabilidade e abertura ao novo','Empatia afetiva imediata','Comunicação espontânea e expressiva'],
+    shadowMain: 'Inconsistência — começa muito, termina pouco; precisa da aprovação dos outros para se sentir inteiro',
+    practices: ['Terminar compromissos pequenos antes de iniciar novos','Receber correção sem humor defensivo','Manter fidelidade mesmo sem aplauso','Praticar escuta ativa por 15 minutos sem interromper'],
+    spiritual: 'Jejum de redes sociais semanal com oração silenciosa — treino de identidade sem audiência',
+    anchors: 'Provérbios 25.28 / Tiago 1.19'
+  },
+  C: {
+    name: 'Colérico — o Líder',
+    short: 'Colérico',
+    motor: 'Controle, resultado, eficiência e domínio',
+    vector: 'Avança contra — depende do encontro com resistência; sem obstáculo há desregulação por falta de propósito',
+    axis: { activation: 'Rápida e sustentada', malleability: 'Baixa — direciona energia para dobrar o ambiente, não para se adaptar' },
+    fear: 'Fraqueza, dependência ou perda de controle',
+    virtue: 'Força a serviço e vulnerabilidade corajosa',
+    shadowCore: 'Dureza e autossuficiência',
+    strengths: ['Visão estratégica e execução decisiva','Liderança natural em situações de crise','Alta tolerância ao desconforto para alcançar objetivos','Coragem diante de obstáculos','Mobilização de pessoas para metas'],
+    shadowMain: 'Dureza relacional — tende a tratar pessoas como meios; tem dificuldade de pedir ajuda e de ser vulnerável',
+    practices: ['Pedir feedback de pessoas próximas sem argumentar','Corrigir sem humilhar — separar o erro da pessoa','Admitir necessidade de ajuda em situações concretas','Diferenciar urgência real de impaciência pessoal'],
+    spiritual: 'Confissão semanal específica, nomeando o rastro emocional concreto deixado naquela semana',
+    anchors: 'Provérbios 16.32'
+  },
+  M: {
+    name: 'Melancólico — o Analista',
+    short: 'Melancólico',
+    motor: 'Perfeição, sentido, profundidade e ordem',
+    vector: 'Recolhe-se para analisar — afeto centripetal que internaliza antes de consentir com resposta visível',
+    axis: { activation: 'Lenta — ativação morosa, sedimentação profunda', malleability: 'Baixa — protege o mundo interior resistindo a mudanças sem justificativa sólida' },
+    fear: 'Erro, fracasso, caos ou superficialidade',
+    virtue: 'Excelência com graça e perdão genuíno',
+    shadowCore: 'Perfeccionismo e mágoa acumulada',
+    strengths: ['Profundidade analítica e intelectual excepcional','Lealdade intensa e comprometimento duradouro','Sensibilidade estética e moral refinada','Planejamento meticuloso','Percepção de detalhes que outros ignoram'],
+    shadowMain: 'Perfeccionismo — o ideal nunca é atingido, a mágoa se acumula em silêncio e pode virar ressentimento',
+    practices: ['Entregar versões boas, mesmo não perfeitas','Nomear incômodos antes que virem ressentimento','Distinguir excelência (que libera) de controle (que paralisa)','Praticar graça consigo como condição para praticá-la com outros'],
+    spiritual: 'Lista diária de três motivos de gratidão, incluindo coisas imperfeitas ou inconclusas',
+    anchors: 'Colossenses 3.13'
+  },
+  F: {
+    name: 'Fleumático — o Pacificador',
+    short: 'Fleumático',
+    motor: 'Paz, estabilidade, harmonia e equilíbrio',
+    vector: 'Estabiliza para preservar — afeto amortecedor que absorve pressão e dissipa tensão para manter o estado basal',
+    axis: { activation: 'Lenta — cadenciada e constante; dissolve o estímulo em vez de aprofundá-lo', malleability: 'Alta — cede ao ambiente por preservação homeostática, não por fraqueza' },
+    fear: 'Conflito, mudança abrupta ou pressão excessiva',
+    virtue: 'Paz ativa e presença corajosa',
+    shadowCore: 'Passividade e resistência velada',
+    strengths: ['Estabilidade emocional e presença calmante','Habilidade mediadora e diplomática','Confiabilidade e consistência a longo prazo','Paciência genuína com pessoas e processos','Capacidade de escuta sem julgamento imediato'],
+    shadowMain: 'Passividade — tende a concordar superficialmente e evitar posicionamento; a omissão também é uma escolha',
+    practices: ['Dar respostas claras em vez de evasivas','Iniciar conversas difíceis quando necessário','Assumir pequenas decisões sem transferir responsabilidade','Diferenciar mansidão (virtude) de omissão (fuga)'],
+    spiritual: 'Regra diária de uma iniciativa ou posicionamento claro — pequeno, concreto, documentado ao final do dia',
+    anchors: 'Filipenses 2.3 / Eclesiastes 9.10'
+  }
+};
+
+const MATIT_COMBOS = {
+  'SC':{ func:'Tensionador', profile:'Animador com ambição — carisma que lidera', tension:'Entusiasmo vs. impaciência de resultado', mod:'O aporte C ajuda a concluir, mas pode trocar leveza por impaciência de resultado.' },
+  'SM':{ func:'Moderador', profile:'Animador com profundidade — vínculos mais leais', tension:'Leveza vs. necessidade de sentido', mod:'O aporte M acrescenta profundidade, mas pode gerar mágoa acumulada no lugar da leveza.' },
+  'SF':{ func:'Complementar', profile:'Animador pacífico — popularidade com baixa iniciativa', tension:'Conexão fácil vs. baixa profundidade de compromisso', mod:'O aporte F desacelera, mas pode reforçar fuga de confrontos necessários.' },
+  'CS':{ func:'Complementar', profile:'Líder carismático — mais influência, menos dureza', tension:'Eficiência vs. necessidade de aprovação', mod:'O aporte S suaviza a dureza, mas pode usar humor para desviar da responsabilidade.' },
+  'CM':{ func:'Moderador', profile:'Líder estratégico — visão com análise', tension:'Ação vs. busca pela solução perfeita', mod:'O aporte M aprofunda a análise, mas pode transformar autocrítica em mais um modo de controle.' },
+  'CF':{ func:'Tensionador', profile:'Líder paciente — execução com estabilidade relacional', tension:'Urgência vs. preservação de harmonia', mod:'O aporte F desacelera, mas pode gerar oscilação entre controle e omissão passiva.' },
+  'MC':{ func:'Tensionador', profile:'Analista executor — profundidade com ação', tension:'Padrão ideal vs. resultado imediato', mod:'O aporte C empurra para ação, mas pode transformar produtividade em novo critério de perfeição.' },
+  'MS':{ func:'Complementar', profile:'Analista expressivo — profundidade com abertura social', tension:'Introspecção vs. necessidade de conexão', mod:'O aporte S abre para leveza, mas pode mascarar mágoas com entusiasmo.' },
+  'MF':{ func:'Moderador', profile:'Analista estável — lealdade intensa, baixa flexibilidade', tension:'Profundidade vs. evitação de conflito necessário', mod:'O aporte F estabiliza, mas pode reforçar evitação mútua de conflito.' },
+  'FC':{ func:'Tensionador', profile:'Pacificador decisivo — iniciativa com harmonia', tension:'Paz vs. pressão por decisão e resultado', mod:'O aporte C estimula decisão, mas pode gerar oscilação entre passividade e explosão.' },
+  'FM':{ func:'Moderador', profile:'Pacificador profundo — escuta qualificada', tension:'Estabilidade vs. ruminação silenciosa', mod:'O aporte M aprofunda a escuta, mas pode reforçar ruminação silenciosa mútua.' },
+  'FS':{ func:'Complementar', profile:'Pacificador expressivo — afabilidade e conexão', tension:'Calma vs. necessidade de aprovação e visibilidade', mod:'O aporte S amplia conexão, mas pode usar leveza para evitar confronto necessário.' }
+};
+
+const LANGS = {
+  PA: {
+    name: 'Palavras de Afirmação — o Afirmador',
+    short: 'Palavras de Afirmação',
+    motor: 'Reconhecimento verbal, encorajamento, aprovação expressa e nomeação do valor percebido',
+    fear: 'Ser ignorado, criticado ou que ninguém perceba seu esforço ou valor',
+    virtue: 'Encorajamento genuíno que não depende de retorno',
+    shadowCore: 'Dependência de validação e hipersensibilidade à crítica',
+    shadowMain: 'Autoestima flutuante conforme o volume de elogios recebidos; interpreta silêncio como rejeição; usa palavras para obter retorno, não por amor genuíno',
+    spiritualRisk: 'Idolatria da opinião alheia — a aprovação humana pode tornar-se necessidade mais urgente que a aprovação divina; elogio vazio como instrumento de influência ministerial',
+    strengths: ['Habilidade natural de encorajar e edificar verbalmente','Senso aguçado de quando alguém precisa ser valorizado','Comunicação afetiva expressiva e frequente','Facilidade para nomear qualidades e celebrar conquistas alheias','Clima relacional positivo no ambiente que habitam'],
+    practices: {
+      behavioral: 'Encorajar alguém sem esperar que a pessoa retribua com palavras; praticar uma semana inteira sem buscar elogios — observar a ansiedade',
+      relational: 'Receber uma crítica sem se defender por 24 horas — processar antes de responder; distinguir afirmação saudável de validação compulsiva',
+      spiritual: 'Oração de exame noturna com uma pergunta: "Falei hoje para edificar ou para ser notado?"'
+    },
+    anchors: 'Efésios 4.29 / Provérbios 18.21',
+    vector: { from: 'Dependência de validação', to: 'Encorajamento genuíno e identidade ancorada em Cristo' }
+  },
+  TQ: {
+    name: 'Tempo de Qualidade — o Presente',
+    short: 'Tempo de Qualidade',
+    motor: 'Presença exclusiva, atenção focada, conexão sem distração e experiência compartilhada',
+    fear: 'Ser preterido, não ser prioridade, ser trocado por outras agendas',
+    virtue: 'Presença que liberta em vez de prender',
+    shadowCore: 'Possessividade e ressentimento de agenda',
+    shadowMain: 'Ressente quando o outro tem agenda própria; sente solidão mesmo ao lado de pessoas; interpreta compromissos como abandono; pode sufocar o relacionamento por falta de espaço',
+    spiritualRisk: 'Idolatria relacional — o vínculo humano pode ocupar o lugar que pertence a Deus; dificuldade de entregar à graça o que a presença não pode sustentar',
+    strengths: ['Presença genuína e qualificada nos relacionamentos','Habilidade de fazer o outro sentir que é a prioridade','Memória afetiva rica — guarda experiências compartilhadas com cuidado','Capacidade de criar conexão profunda pelo simples ato de estar junto','Fidelidade relacional expressa por constância de presença'],
+    practices: {
+      behavioral: 'Encorajar ativamente que o outro tenha espaço próprio — sem rancor; criar um ritual de presença planejada que não dependa de espontaneidade',
+      relational: 'Nomear verbalmente quando precisar de tempo junto — sem esperar que percebam; distinguir solidão real de carência não regulada',
+      spiritual: 'Regra diária de solidão intencional — aprender a estar presente consigo sem ansiedade'
+    },
+    anchors: 'Romanos 12.10',
+    vector: { from: 'Possessividade e ciúme de agenda', to: 'Presença que liberta em vez de prender' }
+  },
+  RP: {
+    name: 'Recebimento de Presentes — o Presenteador',
+    short: 'Recebimento de Presentes',
+    motor: 'Símbolo tangível de amor, ser lembrado, gesto concreto de afeição como prova de valor',
+    fear: 'Ser esquecido, não ser pensado, não ter valor suficiente para ser lembrado',
+    virtue: 'Gesto afetivo livre de expectativa de retorno',
+    shadowCore: 'Materialismo afetivo e mágoa por esquecimento',
+    shadowMain: 'Guarda mágoa de datas esquecidas; usa presente como moeda de poder afetivo; interpreta ausência de gestos como desamor; foco no quanto o outro pensou, não no gesto',
+    spiritualRisk: 'Confundir bênção material com expressão de amor divino — interpretar dificuldades financeiras como abandono de Deus; generosidade condicionada ao retorno simbólico',
+    strengths: ['Habilidade natural de presentear com cuidado, timing e intenção','Senso aguçado de datas, preferências e momentos simbólicos do outro','Uso do presente como veículo de memória e afeto','Criatividade nos gestos de afeto — raramente presenteia de forma genérica','Facilidade para comunicar amor concreto e visível'],
+    practices: {
+      behavioral: 'Presentear alguém sem comunicar que presenteou — praticar anonimato do gesto; quando sentir mágoa de esquecimento, nomear antes de acumular',
+      relational: 'Aprender a ler a linguagem afetiva do outro antes de interpretar ausência como desamor; identificar três formas não-materiais em que alguém expressou amor nesta semana',
+      spiritual: 'Revisão semanal de gratidão por gestos recebidos — incluindo os "invisíveis" para a linguagem RP'
+    },
+    anchors: 'Atos 20.35',
+    vector: { from: 'Materialismo afetivo e mágoa por esquecimento', to: 'Gesto afetivo livre de expectativa de retorno' }
+  },
+  AS: {
+    name: 'Atos de Serviço — o Servidor',
+    short: 'Atos de Serviço',
+    motor: 'Demonstração de amor por ação concreta, ajuda tangível, fazer pelo outro como prova de afeto',
+    fear: 'Ser sobrecarregado sozinho, ver o outro indiferente às suas necessidades concretas',
+    virtue: 'Serviço por abundância, não por carência ou controle',
+    shadowCore: 'Martírio afetivo e ressentimento invisível',
+    shadowMain: 'Faz tudo sem pedir; acumula cansaço e ressentimento em silêncio; usa serviço como controle; nunca descansa sem culpa; critica a forma de ajuda do outro',
+    spiritualRisk: 'Orgulho espiritual disfarçado de serviço — a utilidade pode tornar-se fonte de justificação e controle; dificuldade de descansar sem culpa; confundir valor diante de Deus com produtividade',
+    strengths: ['Amor traduzido em ação concreta e consistente','Alta confiabilidade — quem depende sabe que o servidor faz','Habilidade de perceber necessidades práticas antes que sejam pedidas','Serviço como linguagem de presença e constância','Capacidade de sustentar o outro em momentos de vulnerabilidade concreta'],
+    practices: {
+      behavioral: 'Pedir ajuda em algo concreto — sem minimizar nem dramatizar a necessidade; nomear o cansaço acumulado antes de ressentir',
+      relational: 'Aprender a receber serviço do outro sem redirecionar a conversa para o que ainda precisa ser feito; identificar quando o serviço está sendo usado para se tornar indispensável',
+      spiritual: 'Dia de descanso intencional sem servir — treino de receber sem mérito'
+    },
+    anchors: 'Gálatas 5.13',
+    vector: { from: 'Martírio afetivo e ressentimento invisível', to: 'Serviço por abundância, não por carência ou controle' }
+  },
+  TF: {
+    name: 'Toque Físico — o Tocante',
+    short: 'Toque Físico',
+    motor: 'Contato corporal como canal primário de segurança, afeto e pertencimento',
+    fear: 'Afastamento físico, frieza corporal, ser evitado ou tocado com indiferença',
+    virtue: 'Toque como dom dado com leitura do outro, não como necessidade que controla',
+    shadowCore: 'Dependência tátil e invasão de espaço',
+    shadowMain: 'Desregula quando toque falta por razões neutras; lê frieza onde há apenas introversão ou cansaço; invade o espaço do outro sem perceber; usa contato para não sentir, não para sentir melhor',
+    spiritualRisk: 'Reduzir a comunidade à dimensão física da conexão — dificuldade de perceber amor em contextos de distância necessária; confundir ausência de toque com frieza espiritual',
+    strengths: ['Presença corporal naturalmente afetuosa e acolhedora','Capacidade de transmitir segurança e pertencimento pelo toque','Sensibilidade ao estado emocional do outro via linguagem corporal','Toque como regulador emocional genuíno — acalma e restaura','Alta disponibilidade de afeto físico para os que precisa'],
+    practices: {
+      behavioral: 'Perguntar antes de tocar em contextos de incerteza — treino de leitura do outro; identificar uma forma não-física de expressar amor que seja genuína',
+      relational: 'Quando sentir carência de contato, nomear antes de agir; distinguir necessidade de toque de manipulação afetiva por contato',
+      spiritual: 'Oração de intercessão física — postura de abertura de mãos como entrega da necessidade ao Senhor'
+    },
+    anchors: 'Romanos 16.16 / Lucas 15.20',
+    vector: { from: 'Dependência tátil e invasão de espaço', to: 'Toque como dom dado com leitura do outro' }
+  }
+};
+
+const MALCA_COMBOS = {
+  'PA+TQ': { func:'Complementar', profile:'Afirmador presente — palavras com atenção real', tension:'Facilidade verbal vs. dificuldade de parar e estar', mod:'O aporte TQ ajuda a dar atenção antes de falar; risco de usar a presença como palco.' },
+  'PA+RP': { func:'Moderador', profile:'Afirmador concreto — encorajamento materializado em gesto', tension:'Elogio genuíno vs. expectativa de gesto em troca', mod:'O aporte RP concretiza o encorajamento, mas pode gerar expectativa de gesto como troca.' },
+  'PA+AS': { func:'Tensionador', profile:'Afirmador servidor — fala e age, mas espera retribuição verbal', tension:'Reconhecimento verbal vs. valorização da ação silenciosa', mod:'O aporte AS age além das palavras, mas ressente quando o serviço não é elogiado.' },
+  'PA+TF': { func:'Complementar', profile:'Afirmador tocante — palavra e presença corporal', tension:'Expressa bem, mas pode desconsiderar necessidade de silêncio', mod:'O aporte TF amplia expressão afetiva; risco de excesso relacional sem espaço para o outro.' },
+  'TQ+PA': { func:'Moderador', profile:'Presente verbal — atenção que fala', tension:'Escuta profunda vs. necessidade de nomear o que sente', mod:'O aporte PA ajuda a verbalizar a presença; risco de usar palavras para preencher o silêncio.' },
+  'TQ+RP': { func:'Tensionador', profile:'Presente simbólico — momentos que viram memória concreta', tension:'Estar junto vs. precisar marcar o encontro com gesto', mod:'O aporte RP tende a marcar o momento com gesto; pode gerar dupla expectativa de presença + presente.' },
+  'TQ+AS': { func:'Complementar', profile:'Presente servidor — ajuda como forma de estar', tension:'Presença construída em torno do fazer', mod:'O aporte AS serve como forma de presença; risco de confundir estar com fazer.' },
+  'TQ+TF': { func:'Complementar', profile:'Presente tocante — atenção com corpo presente', tension:'Alta demanda de proximidade; pode ser sufocante', mod:'O aporte TF reforça a presença com contato; risco de sufocamento por excesso de proximidade.' },
+  'RP+PA': { func:'Moderador', profile:'Presenteador verbal — gestos com palavras', tension:'Esperava o presente, mas aceita o elogio; pode inverter prioridades', mod:'O aporte PA aceita palavra como substituto do gesto; oscila entre as duas formas.' },
+  'RP+TQ': { func:'Complementar', profile:'Presenteador presente — lembro e estou junto', tension:'Gesto + presença como dupla mensagem de amor', mod:'O aporte TQ reforça o gesto com presença; gera alta expectativa de atenção compartilhada.' },
+  'RP+AS': { func:'Tensionador', profile:'Presenteador servidor — dá e faz, espera o mesmo', tension:'Gesto simbólico vs. ajuda prática — línguas diferentes', mod:'O aporte AS gera ação prática enquanto a primária quer símbolo; pode gerar incompreensão mútua.' },
+  'RP+TF': { func:'Complementar', profile:'Presenteador tocante — presente que vem com abraço', tension:'Afeto tangível duplo — risco de exigência afetiva alta', mod:'O aporte TF reforça o gesto com toque; dupla linguagem tangível cria expectativa alta.' },
+  'AS+PA': { func:'Tensionador', profile:'Servidor verbal — faz tudo, espera palavras de reconhecimento', tension:'Amor em ação vs. necessidade de ouvir que importa', mod:'O aporte PA espera reconhecimento verbal pelo serviço prestado; o silêncio machuca.' },
+  'AS+TQ': { func:'Complementar', profile:'Servidor presente — o fazer é forma de estar', tension:'Alta confiabilidade; risco de ser confundido com executor', mod:'O aporte TQ faz da presença também um ato de serviço; risco de confundir estar com fazer.' },
+  'AS+RP': { func:'Moderador', profile:'Servidor concreto — faz e presenteia', tension:'Ajuda prática vs. necessidade simbólica de ser lembrado', mod:'O aporte RP concretiza o serviço em gesto simbólico; pode gerar expectativa dupla de ajuda + gesto.' },
+  'AS+TF': { func:'Complementar', profile:'Servidor tocante — faz com afeto corporal', tension:'Cuidado traduzido em corpo e ação; risco de exaustão silenciosa', mod:'O aporte TF reforça o cuidado com toque; risco de burnout afetivo sem espaço para receber.' },
+  'TF+PA': { func:'Moderador', profile:'Tocante verbal — abraço que fala', tension:'Contato que precisa ser nomeado para ter peso pleno', mod:'O aporte PA verbaliza o contato; risco de usar palavras como substituto quando toque não é possível.' },
+  'TF+TQ': { func:'Complementar', profile:'Tocante presente — corpo junto em atenção plena', tension:'Alta demanda de proximidade; pode ser sufocante', mod:'O aporte TQ reforça o toque com presença plena; dupla demanda de contato pode sufocar o outro.' },
+  'TF+RP': { func:'Tensionador', profile:'Tocante simbólico — toque + gesto como dupla prova', tension:'Contato vs. gesto — dupla expectativa implícita', mod:'O aporte RP quer gesto simbólico além do toque; cria dupla prova de amor com alta expectativa.' },
+  'TF+AS': { func:'Complementar', profile:'Tocante servidor — cuida com toque e ação', tension:'Cuidado físico e prático; risco de burnout afetivo', mod:'O aporte AS cuida com ação enquanto a primária cuida com toque; risco de exaustão silenciosa.' }
+};
+
+const TEMP_CODES=['S','C','M','F']; const LANG_CODES=['PA','TQ','RP','AS','TF'];
+const CROSS={};
+TEMP_CODES.forEach(t=>LANG_CODES.forEach(l=>{const tn=TEMPS[t].short, ln=LANGS[l].short;CROSS[t+'+'+l]={title:`${tn} com ${ln}`,pattern:`${tn} traduz amor primariamente por ${ln}`,reading:`O temperamento ${tn} fornece o modo disposicional: ${TEMPS[t].motor}. A linguagem ${ln} indica o canal afetivo preferencial: ${LANGS[l].motor}. A convergência mostra como a estrutura interna do temperamento seleciona, intensifica ou tensiona esse canal de amor.`,tension:`A tensão principal nasce entre o medo temperamental — ${TEMPS[t].fear} — e o medo afetivo da linguagem — ${LANGS[l].fear}.`,discipline:`A maturidade exige mover-se de “${TEMPS[t].shadowCore}” e “${LANGS[l].shadowCore}” para “${TEMPS[t].virtue}” e “${LANGS[l].virtue}”.`};}));
+const TEMP_LABELS={S:'Sanguíneo',C:'Colérico',M:'Melancólico',F:'Fleumático'};
+const LANG_LABELS={PA:'Palavras',TQ:'Tempo',RP:'Presentes',AS:'Serviço',TF:'Toque'};
+const questions={
+  matit:{
+    // C1 — âncora: "no dia a dia, quando está bem", uma coisa por opção, comportamento não teoria
+    c1:{
+      S:'Nos meus melhores dias, o que mais me energiza é estar com pessoas, criar conexão, animar o ambiente — a interação em si já me carrega.',
+      C:'Nos meus melhores dias, o que mais me energiza é ter um problema para resolver, uma decisão para tomar ou um resultado para entregar.',
+      M:'Nos meus melhores dias, o que mais me energiza é mergulhar fundo em algo — pensar com calma, entender de verdade, fazer com qualidade.',
+      F:'Nos meus melhores dias, o que mais me energiza é um ambiente tranquilo, sem pressa, com espaço para ser eu mesmo sem pressão.'
+    },
+    // C1 evitação — comportamento concreto, uma coisa por opção
+    avoid:{
+      S:'Quando fico de fora de um grupo, ignoro ou não sou incluído, me sinto vazio — mesmo que não fale nada.',
+      C:'Quando perco o controle de uma situação, preciso depender de alguém ou sou visto como incapaz, algo em mim trava.',
+      M:'Quando cometo um erro que poderia ter evitado, ou quando o ambiente está caótico sem sentido, fico inquieto por dentro.',
+      F:'Quando alguém pressiona por resposta imediata, exige confronto ou muda os planos sem avisar, sinto um peso no estômago.'
+    },
+    // C2 — âncora situacional explícita, um comportamento por opção
+    c2:{
+      S:'Busco alguém para conversar ou para estar junto — preciso de presença, mesmo que não fale sobre o problema diretamente.',
+      C:'Parto para a ação — assumo o controle, começo a resolver, fico impaciente quando ninguém age.',
+      M:'Me recolho — fico quieto, analiso o que aconteceu, não quero falar antes de entender.',
+      F:'Evito ao máximo o conflito — concordo com o que precisar, espero a tensão passar, não me movimento.'
+    },
+    // C4 — uma sombra por opção, comportamento específico
+    c4:{
+      S:'Prometo algo que não vou conseguir cumprir porque no momento parecia ótimo.',
+      C:'Trato as pessoas como obstáculos ou ferramentas quando o que quero está em jogo.',
+      M:'Deixo de entregar algo porque não está perfeito ainda — ou guardo mágoa de algo que aconteceu faz tempo.',
+      F:'Concordo com algo por fora mas resisto por dentro — e a decisão nunca sai de verdade.'
+    }
+  },
+  malca:{
+    // C1 MALCA — âncora: "quando recebo amor de verdade", comportamento, evita nomes das linguagens
+    c1:{
+      PA:'Quando alguém me diz diretamente — com palavras — que me valoriza, que percebeu algo em mim, que está orgulhoso ou agradecido, me sinto amado de um jeito que nenhum gesto substitui.',
+      TQ:'Quando alguém larga o que estava fazendo para ficar comigo — sem distração, sem pressa — me sinto amado de um jeito que nenhuma palavra substitui.',
+      RP:'Quando alguém me dá algo ou faz um gesto que mostra que me lembrou — pode ser simples, o que importa é que pensou em mim — me sinto visto de um jeito especial.',
+      AS:'Quando alguém percebe o que preciso e age — sem eu precisar pedir — me sinto cuidado de um jeito que vai além de qualquer palavra.',
+      TF:'Quando alguém me abraça, segura minha mão ou simplesmente fica fisicamente perto, me sinto seguro e amado de um jeito que palavras não chegam.'
+    },
+    // C1 MALCA evitação — comportamento concreto
+    avoid:{
+      PA:'Quando alguém me critica, não responde, ou fica frio comigo sem explicação, fico ruminando aquilo muito mais do que deveria.',
+      TQ:'Quando a pessoa que eu amo está presente mas distraída — no celular, pensando em outra coisa — me sinto mais só do que se estivesse sozinho.',
+      RP:'Quando datas importantes passam sem um gesto, quando percebo que simplesmente não fui lembrado, me dói mais do que parece razoável.',
+      AS:'Quando carrego um peso sozinho e ninguém percebe — ou percebe e não faz nada — acumulo um cansaço que vira ressentimento.',
+      TF:'Quando fico muito tempo sem contato físico com alguém que amo — sem abraço, sem toque — começo a me sentir desconectado mesmo que tudo esteja "bem".'
+    },
+    // C2 MALCA — âncora: "quando está em carência afetiva", um comportamento por opção
+    c2:{
+      PA:'Fico quieto esperando que alguém perceba e diga algo — e fico magoado quando ninguém fala.',
+      TQ:'Me sinto invisível mesmo perto das pessoas — como se estivesse lá mas não fosse visto.',
+      RP:'Fico lembrando de datas ou momentos que passaram sem que ninguém me lembrou — e aquilo dói mais do que deveria.',
+      AS:'Carrego tudo sozinho e acumulo por dentro — a raiva cresce mas não sai.',
+      TF:'Sinto uma frieza que nenhuma palavra consegue resolver — só o contato físico aliviaria.'
+    },
+    // C4 MALCA — sombra afetiva, uma por opção, comportamento concreto
+    c4:{
+      PA:'Fico sensível à crítica de um jeito que paralisa — ou cobro palavras que nunca chegam e isso domina minha cabeça.',
+      TQ:'Fico ressentido quando a pessoa tem compromissos, agenda ou amigos — como se isso fosse uma rejeição direta a mim.',
+      RP:'Guardo cada data esquecida, cada gesto ausente — e uso isso inconscientemente para provar que não sou importante.',
+      AS:'Faço tudo por todos sem pedir, acumulo cansaço em silêncio, e um dia solto tudo de uma vez.',
+      TF:'Busco contato para me regular — não porque estou presente, mas porque preciso desligar o que estou sentindo.'
+    }
+  }
+};
+const c3Statements={
+  matit:{S:['Sou naturalmente expressivo em ambientes novos.','Improviso bem quando preciso interagir.','Crio leveza relacional sem muito esforço.'],C:['Tomo decisões sob pressão sem precisar de muita preparação.','Organizo pessoas em torno de objetivos.','Enfrento obstáculos com energia de execução.'],M:['Percebo incoerências e detalhes que outros ignoram.','Preciso de sentido antes de me comprometer.','Aprofundo temas e vínculos antes de externalizar.'],F:['Consigo acalmar ambientes tensos.','Sustento constância em processos longos.','Escuto sem reagir impulsivamente.']},
+  malca:{PA:['Encorajo verbalmente com facilidade.','Noto quando uma palavra muda o ânimo de alguém.','Expresso admiração de forma natural.'],TQ:['Consigo estar presente sem pressa.','Percebo quando alguém precisa de atenção dedicada.','Organizo momentos de presença intencional.'],RP:['Lembro datas, gostos e símbolos importantes.','Expresso cuidado por detalhes concretos.','Gosto de transformar afeto em gesto memorável.'],AS:['Percebo necessidades práticas antes que sejam pedidas.','Demonstro amor ajudando de forma concreta.','Assumo tarefas para aliviar quem amo.'],TF:['Transmito acolhimento por toque e proximidade.','Percebo estados emocionais pela linguagem corporal.','Uso contato físico para comunicar presença e segurança.']}
+};
+let currentAnalysisId=null,currentStepIndex=0,activeSteps=[];
+function $(id){return document.getElementById(id)} function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function list(){return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')} function saveList(v){localStorage.setItem(STORAGE_KEY,JSON.stringify(v))} function getA(id){return list().find(a=>a.id===id)} function upsert(a){const arr=list();const i=arr.findIndex(x=>x.id===a.id);if(i>=0)arr[i]=a;else arr.unshift(a);saveList(arr)} function currentA(){return getA(currentAnalysisId)}
+function showScreen(name){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$('screen-'+name).classList.add('active');if(name==='home')renderHome()}
+function initials(n){return String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'?'}
+function openNewModal(){$('new-modal').classList.add('open');setTimeout(()=>$('new-name').focus(),50)} function closeNewModal(){$('new-modal').classList.remove('open')}
+function createAnalysis(){const name=$('new-name').value.trim(); if(!name){toast('Informe o nome.');return}; const mode=$('new-mode').value; const a={id:'p_'+Date.now(),name,mode,createdAt:new Date().toISOString(),completed:false,meta:{context:'normal'},matit:{answers:{}},malca:{answers:{}},result:null};upsert(a);closeNewModal();$('new-name').value='';startWizard(a.id)}
+function renderHome(){const arr=list();const box=$('analysis-list'); if(!arr.length){box.innerHTML='<div class="empty-state"><div class="empty-icon">☙</div><p>Nenhuma análise salva ainda.</p></div>';return} box.innerHTML=arr.map(a=>`<div class="analysis-card" onclick="${a.completed?'viewResult':'startWizard'}('${a.id}')"><div class="analysis-card-avatar">${initials(a.name)}</div><div class="analysis-card-info"><div class="analysis-card-name">${a.name}</div><div class="analysis-card-meta"><span>${new Date(a.createdAt).toLocaleDateString('pt-BR')}</span><span class="badge ${a.completed?'badge-complete':'badge-partial'}">${a.completed?'Completa':'Parcial'}</span>${a.result?`<span>${TEMPS[a.result.matit.primary].short} + ${LANGS[a.result.malca.primary].short}</span>`:''}</div></div><button class="btn-icon danger" onclick="event.stopPropagation();deleteA('${a.id}')">×</button></div>`).join('')}
+function deleteA(id){saveList(list().filter(a=>a.id!==id));renderHome();toast('Análise removida.')} function clearAll(){if(confirm('Remover todas as análises salvas?')){saveList([]);renderHome()}}
+function saveAndHome(){showScreen('home')}
+function getSteps(a){const m=a.mode;let steps=['meta','m-c1','m-c1avoid','m-c2']; if(m!=='quick')steps.push('m-c3','m-nat'); steps.push('m-c4','m-c4eco'); if(m!=='quick')steps.push('m-c5'); if(m==='full')steps.push('m-pecd'); steps.push('l-c1','l-c1avoid','l-c2'); if(m!=='quick')steps.push('l-c3','l-nat'); steps.push('l-c4'); if(m!=='quick')steps.push('l-c5'); steps.push('l-res','finish'); return steps}
+function startWizard(id){currentAnalysisId=id;currentStepIndex=0;activeSteps=getSteps(currentA());showScreen('wizard');renderStep()}
+function phaseOf(step){if(step==='meta')return 'contexto'; if(step.startsWith('m-'))return 'Fase 1'; if(step.startsWith('l-'))return 'Fase 2'; return 'final'}
+function renderProgress(){$('wizard-name').textContent=currentA().name;$('phase-chip').textContent=phaseOf(activeSteps[currentStepIndex]);$('progress-dots').innerHTML=activeSteps.map((s,i)=>`<span class="progress-dot ${i<currentStepIndex?'done':i===currentStepIndex?'active':''}"></span>`).join('');$('progress-fill').style.width=((currentStepIndex+1)/activeSteps.length*100)+'%';$('back-btn').style.visibility=currentStepIndex?'visible':'hidden';$('next-btn').textContent=activeSteps[currentStepIndex]==='finish'?'Gerar resultado':'Continuar'}
+function renderStep(){renderProgress(); const step=activeSteps[currentStepIndex]; const a=currentA(); const box=$('wizard-content'); box.innerHTML=stepHTML(step,a); hydrateStep(step,a)}
+function stepHTML(step,a){
+ if(step==='meta')return `<div class="step active"><div class="step-eyebrow">Contexto</div><h2 class="step-title">Qual é o momento atual da sua vida?</h2><p class="step-desc">Isso ajuda o sistema a tratar resultados em contexto de crise como provisórios. Escolha o que melhor descreve sua vida nas últimas semanas.</p><div class="context-grid" data-field="context" data-scope="meta">${choice('normal','Vida normal','Sem crise ativa, rotina razoavelmente estável')}${choice('transition','Em transição importante','Mudança de trabalho, casamento, luto, mudança de cidade')}${choice('crisis','Crise ativa','Conflito intenso, dor relacional, estresse elevado')}${choice('artificial','Desempenhando papel exigente','Função ou ministério que exige adaptação forte do jeito que você age')}</div></div>`;
+ if(step==='m-c1')return rankStep('Temperamento · C1','O que te move por dentro?','Pense no seu dia a dia, quando tudo está relativamente bem. O que mais te energiza? Ordene do mais verdadeiro (1º) para o menos verdadeiro (4º). Não existe resposta certa — escolha o que de fato acontece, não o que deveria.','matit','c1Order',TEMP_CODES,questions.matit.c1);
+ if(step==='m-c1avoid')return singleStep('Temperamento · C1b','Quando algo ameaça o que você precisa...','Qual dessas situações costuma te deixar mais inquieto, desconfortável ou travado — mesmo quando você não fala nada?','matit','c1Avoid',questions.matit.avoid);
+ if(step==='m-c2')return dualStep('Temperamento · C2','Quando algo difícil acontece...','Imagine uma semana pesada — uma decepção, uma pressão, um conflito. Como você age instintivamente? Escolha a reação principal (a que aparece primeiro). Escolha uma segunda se for claramente diferente.','matit',questions.matit.c2);
+ if(step==='m-c3')return scaleStep('Temperamento · C3','No dia a dia, o quanto você...','Avalie cada afirmação com honestidade. 0 = quase nunca · 1 = às vezes · 2 = frequentemente · 3 = quase sempre. Não pense no ideal — pense no que realmente acontece.','matit',TEMP_CODES,c3Statements.matit);
+ if(step==='m-nat')return natStep('Temperamento · Filtro','Esse padrão secundário parece...','A maior pontuação no bloco anterior indica um padrão. Mas ele parece naturalmente seu, ou você desenvolveu isso por outra razão?','matit',false);
+ if(step==='m-c4')return rankStep('Temperamento · C4','Quando você está no pior de si...','Pense em momentos em que estava sobrecarregado, cansado ou sob pressão. Qual padrão aparece? Ordene do que mais acontece (1º) para o que menos acontece (4º). Não filtre — mesmo que seja difícil de admitir.','matit','c4Order',TEMP_CODES,questions.matit.c4,true);
+ if(step==='m-c4eco')return singleStep('Temperamento · Confirmação','Uma pessoa próxima confirmaria?','Pense em alguém que te conhece bem — familiar, amigo, cônjuge. Se você mostrasse o padrão que colocou em 1º lugar, essa pessoa concordaria?','matit','c4Eco',{yes:'Sim — provavelmente reconheceria.',no:'Não — provavelmente discordaria.',unsure:'Não sei / provavelmente dependeria.'});
+ if(step==='m-c5')return axesMatit();
+ if(step==='m-pecd')return pecdStep();
+ if(step==='l-c1')return rankStep('Linguagem de Amor · C1','Como você se sente amado de verdade?','Leia cada situação. Ordene da que mais te faz sentir amado (1º) para a que menos te faz sentir amado (5º). Não pense no que deveria — pense no que de fato te move por dentro.','malca','c1Order',LANG_CODES,questions.malca.c1);
+ if(step==='l-c1avoid')return singleStep('Linguagem de Amor · C1b','O que mais machuca quando falta?','Qual dessas situações costuma doer mais — mesmo quando ninguém tem intenção de magoar?','malca','c1Avoid',questions.malca.avoid);
+ if(step==='l-c2')return dualStep('Linguagem de Amor · C2','Quando você está em carência afetiva...','Imagine um período em que se sentiu distante de alguém importante, não valorizado ou sozinho. O que acontece dentro de você? Escolha a reação principal. Escolha uma segunda se for claramente diferente.','malca',questions.malca.c2);
+ if(step==='l-c3')return scaleStep('Linguagem de Amor · C3','Como você expressa cuidado?','Avalie o quanto você age assim com pessoas importantes para você. 0 = quase nunca · 1 = às vezes · 2 = frequentemente · 3 = quase sempre.','malca',LANG_CODES,c3Statements.malca);
+ if(step==='l-nat')return natStep('Linguagem de Amor · Filtro','Esse padrão de expressão parece...','A maior pontuação indica como você expressa afeto. Mas isso é naturalmente seu, ou você aprendeu/adaptou?','malca',true);
+ if(step==='l-c4')return rankStep('Linguagem de Amor · C4','Quando você está em carência ou imaturidade relacional...','Pense em momentos em que a relação estava tensa ou você estava inseguro. Que padrão afetivo aparece? Ordene do que mais acontece (1º) para o que menos acontece (5º).','malca','c4Order',LANG_CODES,questions.malca.c4,true);
+ if(step==='l-c5')return axesMalca();
+ if(step==='l-res')return resonanceStep();
+ return `<div class="step active"><div class="step-eyebrow">Finalização</div><h2 class="step-title">Pronto para gerar o perfil integrado</h2><p class="step-desc">O resultado unirá MATIT, MALCA, flags, eixos, aporte, ressonância e convergência cruzada 4×5.</p><div class="note">A validação pós-devolutiva do MALCA aparecerá dentro do resultado, depois da leitura inicial.</div></div>`
+}
+function choice(code,label,sub=''){return `<div class="context-item" data-value="${code}"><div class="context-dot"></div><div><div class="context-label">${label}</div>${sub?`<div class="context-sublabel">${sub}</div>`:''}</div></div>`}
+function rankStep(eye,title,desc,scope,field,codes,texts,tie=false){return `<div class="step active"><div class="step-eyebrow">${eye}</div><h2 class="step-title">${title}</h2><p class="step-desc">${desc}</p><div class="note">Use ↑ e ↓ para ordenar. O topo representa maior peso.</div><div id="rank-list" class="rank-list" data-scope="${scope}" data-field="${field}">${codes.map((c,i)=>rankItem(c,i,texts[c])).join('')}</div>${tie?`<div class="tie-box"><strong>Empate no 1º lugar?</strong><div class="context-sublabel">Use apenas se realmente não conseguir decidir entre dois itens no topo.</div><div class="tie-row"><input class="tie-check" id="tie-check" type="checkbox"><label for="tie-check">Marcar empate entre os dois primeiros itens</label></div></div>`:''}</div>`}
+function rankItem(c,i,t){return `<div class="rank-item" data-code="${c}"><div class="rank-number">${i+1}</div><div class="rank-text">${t}</div><div class="rank-actions"><button class="mini-btn" onclick="moveRank('${c}',-1)">↑</button><button class="mini-btn" onclick="moveRank('${c}',1)">↓</button></div></div>`}
+function singleStep(eye,title,desc,scope,field,opts){return `<div class="step active"><div class="step-eyebrow">${eye}</div><h2 class="step-title">${title}</h2><p class="step-desc">${desc}</p><div class="choice-list" data-scope="${scope}" data-field="${field}">${Object.entries(opts).map(([c,t])=>`<div class="choice-item" data-value="${c}"><div class="choice-dot"></div><div class="choice-text">${t}</div></div>`).join('')}</div></div>`}
+function dualStep(eye,title,desc,scope,opts){
+  const items=Object.entries(opts).map(([c,t])=>`<div class="choice-item" data-value="${c}" onclick="selectDual(this,'c2Primary-${scope}')"><div class="choice-dot"></div><div class="choice-text">${t}</div></div>`).join('');
+  const items2=Object.entries(opts).map(([c,t])=>`<div class="choice-item" data-value="${c}" onclick="selectDual(this,'c2Secondary-${scope}')"><div class="choice-dot"></div><div class="choice-text">${t}</div></div>`).join('');
+  return `<div class="step active"><div class="step-eyebrow">${eye}</div><h2 class="step-title">${title}</h2><p class="step-desc">${desc}</p>
+    <div class="field-label" style="margin-bottom:8px">Reação principal — obrigatória</div>
+    <div id="c2Primary-${scope}" class="choice-list" style="margin-bottom:20px">${items}</div>
+    <div class="field-label" style="margin-bottom:4px;color:var(--ink-light)">Reação secundária — opcional</div>
+    <p style="font-size:12px;color:var(--ink-light);margin-bottom:8px">Só marque se uma segunda reação diferente for claramente verdadeira.</p>
+    <div id="c2Secondary-${scope}" class="choice-list">${items2}</div>
+  </div>`;
+}
+function scaleStep(eye,title,desc,scope,codes,blocks){return `<div class="step active"><div class="step-eyebrow">${eye}</div><h2 class="step-title">${title}</h2><p class="step-desc">${desc}</p>${codes.map((c,bi)=>`<div class="scale-section"><div class="scale-section-title">Bloco ${bi+1}</div>${blocks[c].map((text,i)=>`<div class="scale-item"><div class="scale-item-text">${text}</div><div class="scale-buttons" data-key="${c}_${i}" data-scope="${scope}">${[0,1,2,3].map(v=>`<button class="scale-btn" data-value="${v}">${v}</button>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>`}
+function natStep(eye,title,desc,scope,withSecond){return `<div class="step active"><div class="step-eyebrow">${eye}</div><h2 class="step-title">${title}</h2><p class="step-desc">${desc}</p><div class="input-group"><label>Candidato 1</label><select id="c3Natural"><option value="dispositional">Aporte disposicional</option><option value="trained">Competência treinada</option><option value="contextual">Adaptação contextual</option></select></div>${withSecond?`<div class="input-group"><label>Candidato 2 quando candidato 1 for contextual</label><select id="c3Natural2"><option value="dispositional">Aporte disposicional</option><option value="trained">Competência treinada</option><option value="contextual">Adaptação contextual</option><option value="undefined">Indefinido</option></select></div>`:''}</div>`}
+function axesMatit(){return `<div class="step active">
+  <div class="step-eyebrow">Temperamento · C5</div>
+  <h2 class="step-title">Como você reage e se adapta?</h2>
+  <p class="step-desc">Duas perguntas sobre comportamento concreto. Não existe resposta certa — escolha o que de fato acontece com você.</p>
+
+  <div style="background:var(--gold-pale);border-radius:10px;padding:12px 14px;margin-bottom:20px;font-size:13px;color:#7a5a10;">
+    ⚡ Pense em uma situação concreta: chegou uma notícia inesperada, ou alguém te pediu uma decisão urgente.
+  </div>
+
+  <div class="field-label" style="margin-bottom:8px;">Como você tende a reagir?</div>
+  <div class="choice-list" id="axisActivation" style="margin-bottom:24px;">
+    <div class="choice-item" data-value="fast" onclick="selectAxis(this,'axisActivation')">
+      <div class="choice-dot"></div>
+      <div><div class="choice-text">Reajo rápido — minha resposta vem quase automática</div>
+      <div style="font-size:12px;color:var(--ink-light);margin-top:3px;">Ex.: decido na hora, falo antes de pensar, já estou agindo enquanto os outros ainda estão processando</div></div>
+    </div>
+    <div class="choice-item" data-value="slow" onclick="selectAxis(this,'axisActivation')">
+      <div class="choice-dot"></div>
+      <div><div class="choice-text">Processo antes — preciso de tempo antes de reagir</div>
+      <div style="font-size:12px;color:var(--ink-light);margin-top:3px;">Ex.: fico quieto primeiro, preciso dormir com o assunto, detesto ser pressionado por resposta imediata</div></div>
+    </div>
+    <div class="choice-item" data-value="mixed" onclick="selectAxis(this,'axisActivation')">
+      <div class="choice-dot"></div>
+      <div><div class="choice-text">Depende muito — às vezes rápido, às vezes preciso de mais tempo</div>
+      <div style="font-size:12px;color:var(--ink-light);margin-top:3px;">Ex.: com pessoas sou rápido, com decisões importantes sou mais lento; ou o contrário</div></div>
+    </div>
+  </div>
+
+  <div style="background:var(--gold-pale);border-radius:10px;padding:12px 14px;margin-bottom:20px;font-size:13px;color:#7a5a10;">
+    🪨 Agora pense em quando alguém discorda de você, muda seus planos ou empurra em outra direção.
+  </div>
+
+  <div class="field-label" style="margin-bottom:8px;">O que acontece internamente?</div>
+  <div class="choice-list" id="axisMalleability">
+    <div class="choice-item" data-value="rigid" onclick="selectAxis(this,'axisMalleability')">
+      <div class="choice-dot"></div>
+      <div><div class="choice-text">Mantenho meu curso — sinto resistência interna quando me pedem para mudar</div>
+      <div style="font-size:12px;color:var(--ink-light);margin-top:3px;">Ex.: preciso de boa razão para mudar de ideia, não cedo só por pressão, sei bem o que quero e não saio disso facilmente</div></div>
+    </div>
+    <div class="choice-item" data-value="fluid" onclick="selectAxis(this,'axisMalleability')">
+      <div class="choice-dot"></div>
+      <div><div class="choice-text">Me adapto com facilidade — mudo de direção sem custo interno alto</div>
+      <div style="font-size:12px;color:var(--ink-light);margin-top:3px;">Ex.: consigo incorporar a ideia do outro sem brigar com isso, flexível com mudanças de plano, me ajusto ao ambiente</div></div>
+    </div>
+    <div class="choice-item" data-value="mixed" onclick="selectAxis(this,'axisMalleability')">
+      <div class="choice-dot"></div>
+      <div><div class="choice-text">Depende do assunto — firme em algumas coisas, flexível em outras</div>
+      <div style="font-size:12px;color:var(--ink-light);margin-top:3px;">Ex.: em valores sou firme, em logística sou flexível; ou cedo com pessoas mas não com ideias</div></div>
+    </div>
+  </div>
+</div>`}
+function axesMalca(){return `<div class="step active">
+  <div class="step-eyebrow">Linguagem de Amor · C5</div>
+  <h2 class="step-title">Como você age e sente no amor?</h2>
+  <p class="step-desc">Duas perguntas sobre como você funciona nos seus relacionamentos mais importantes.</p>
+
+  <div style="background:var(--lavender-pale);border-radius:10px;padding:12px 14px;margin-bottom:20px;font-size:13px;color:#6a5a9a;">
+    💬 Pense nas pessoas mais próximas de você — cônjuge, filhos, amigos íntimos, família.
+  </div>
+
+  <div class="field-label" style="margin-bottom:8px;">O que acontece mais naturalmente em você?</div>
+  <div class="choice-list" id="axisExpression" style="margin-bottom:24px;">
+    <div class="choice-item" data-value="giver" onclick="selectAxis(this,'axisExpression')">
+      <div class="choice-dot"></div>
+      <div><div class="choice-text">Expresso mais do que percebo receber</div>
+      <div style="font-size:12px;color:var(--ink-light);margin-top:3px;">Ex.: fico atento às necessidades do outro, faço gestos sem esperar, raramente fico pensando no que eu preciso receber</div></div>
+    </div>
+    <div class="choice-item" data-value="receiver" onclick="selectAxis(this,'axisExpression')">
+      <div class="choice-dot"></div>
+      <div><div class="choice-text">Percebo mais o que falta receber</div>
+      <div style="font-size:12px;color:var(--ink-light);margin-top:3px;">Ex.: noto rapidamente quando o outro não está me amando do jeito que preciso, sinto a ausência antes de notar o que dei</div></div>
+    </div>
+    <div class="choice-item" data-value="balanced" onclick="selectAxis(this,'axisExpression')">
+      <div class="choice-dot"></div>
+      <div><div class="choice-text">Equilibrado — fluo entre dar e perceber</div>
+      <div style="font-size:12px;color:var(--ink-light);margin-top:3px;">Ex.: consigo tanto expressar cuidado quanto perceber quando estou em falta; as duas coisas ocorrem com facilidade</div></div>
+    </div>
+  </div>
+
+  <div style="background:var(--lavender-pale);border-radius:10px;padding:12px 14px;margin-bottom:20px;font-size:13px;color:#6a5a9a;">
+    🌡 Agora pense em um período de alguns dias sem receber sua forma preferida de amor.
+  </div>
+
+  <div class="field-label" style="margin-bottom:8px;">O quanto isso te afeta?</div>
+  <div class="choice-list" id="axisNeed">
+    <div class="choice-item" data-value="high" onclick="selectAxis(this,'axisNeed')">
+      <div class="choice-dot"></div>
+      <div><div class="choice-text">Afeta muito — começo a sentir o impacto com certa rapidez</div>
+      <div style="font-size:12px;color:var(--ink-light);margin-top:3px;">Ex.: depois de alguns dias começo a me sentir distante, ressentido ou inseguro — mesmo sem saber explicar direito</div></div>
+    </div>
+    <div class="choice-item" data-value="moderate" onclick="selectAxis(this,'axisNeed')">
+      <div class="choice-dot"></div>
+      <div><div class="choice-text">Afeta moderadamente — percebo a falta mas consigo sustentar</div>
+      <div style="font-size:12px;color:var(--ink-light);margin-top:3px;">Ex.: noto que algo está faltando mas não desestabilizo facilmente, consigo seguir funcionando bem por um tempo</div></div>
+    </div>
+    <div class="choice-item" data-value="low" onclick="selectAxis(this,'axisNeed')">
+      <div class="choice-dot"></div>
+      <div><div class="choice-text">Afeta pouco — consigo ficar bem mesmo por períodos longos</div>
+      <div style="font-size:12px;color:var(--ink-light);margin-top:3px;">Ex.: não dependo muito de receber constantemente, funciono bem mesmo em longos períodos sem gestos de afeto</div></div>
+    </div>
+  </div>
+</div>`}
+function pecdStep(){return `<div class="step active">
+  <div class="step-eyebrow">Temperamento · Entrevista</div>
+  <h2 class="step-title">Vamos aprofundar o seu padrão</h2>
+  <p class="step-desc">Quatro perguntas abertas. Responda com situações reais — quanto mais concreto, mais preciso será o laudo.</p>
+
+  <div style="background:var(--terracotta-pale);border:2px solid var(--terracotta-light);border-radius:12px;padding:14px 16px;margin-bottom:20px;">
+    <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--terracotta);margin-bottom:4px;">Por que essas perguntas existem?</div>
+    <p style="font-size:13px;color:var(--ink-medium);line-height:1.6;">As etapas anteriores capturam padrões por escolha forçada. Esta etapa verifica se o que você escolheu aparece de fato na sua vida — com exemplos reais, não teorias sobre si mesmo.</p>
+  </div>
+
+  <div style="border:1.5px solid var(--sand);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--warm-white);">
+    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--terracotta);margin-bottom:6px;">Bloco 1 — Situação concreta recente</div>
+    <p style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;">Nos últimos 30 dias, houve uma situação em que o seu padrão apareceu claramente. O que aconteceu?</p>
+    <p style="font-size:12px;color:var(--ink-light);margin-bottom:8px;font-style:italic;">Descreva brevemente: onde estava, o que aconteceu, o que você fez ou sentiu.</p>
+    <textarea id="pecd_b1Nuclear" class="pecd-textarea" style="width:100%;border:2px solid var(--sand);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:14px;background:var(--cream);resize:vertical;min-height:70px;outline:none;" placeholder='Ex.: "Numa reunião na quarta, alguém propôs uma ideia que eu sabia que não ia funcionar. Não falei nada na hora mas fiquei ruminando por dois dias…"'></textarea>
+  </div>
+
+  <div style="border:1.5px solid var(--sand);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--warm-white);">
+    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--terracotta);margin-bottom:6px;">Bloco 2 — Contexto e frequência</div>
+    <p style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;">Esse padrão aparece em vários ambientes da sua vida ou principalmente num contexto específico?</p>
+    <p style="font-size:12px;color:var(--ink-light);margin-bottom:8px;font-style:italic;">Pense: família, trabalho, amizades, igreja, liderança. Você age assim em todos, ou só em algum?</p>
+    <textarea id="pecd_b2Context" class="pecd-textarea" style="width:100%;border:2px solid var(--sand);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:14px;background:var(--cream);resize:vertical;min-height:70px;outline:none;" placeholder='Ex.: "No trabalho aparece bastante, em casa menos. Com amigos quase nunca. Quando estou sob pressão é que fica mais visível…"'></textarea>
+  </div>
+
+  <div style="border:1.5px solid var(--sand);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--warm-white);">
+    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--terracotta);margin-bottom:6px;">Bloco 3 — Confirmação de pessoas próximas</div>
+    <p style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;">Alguém próximo já fez um comentário que confirmasse esse padrão — diretamente ou nas entrelinhas?</p>
+    <p style="font-size:12px;color:var(--ink-light);margin-bottom:8px;font-style:italic;">Pode ser cônjuge, amigo, familiar, colega. Não precisa ter sido uma conversa séria — às vezes é uma piada ou uma frase solta.</p>
+    <textarea id="pecd_b3Shadow" class="pecd-textarea" style="width:100%;border:2px solid var(--sand);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:14px;background:var(--cream);resize:vertical;min-height:70px;outline:none;" placeholder='Ex.: "Minha esposa já falou que quando eu fico quieto ela sabe que algo me incomodou. Meu chefe uma vez disse que eu trava antes de apresentar."'></textarea>
+  </div>
+
+  <div style="border:1.5px solid var(--sand);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--warm-white);">
+    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--terracotta);margin-bottom:6px;">Bloco 4 — Onde gera mais atrito</div>
+    <p style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;">Em qual área esse padrão gera mais dificuldade ou atrito nas suas relações?</p>
+    <p style="font-size:12px;color:var(--ink-light);margin-bottom:8px;font-style:italic;">Família, casal, amizades, liderança, decisões sob pressão — onde ele mais complica as coisas?</p>
+    <textarea id="pecd_b4Growth" class="pecd-textarea" style="width:100%;border:2px solid var(--sand);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:14px;background:var(--cream);resize:vertical;min-height:70px;outline:none;" placeholder='Ex.: "No casamento principalmente. Quando fico em silêncio minha esposa não sabe se estou bem ou bravo. Acaba criando distância sem eu querer."'></textarea>
+  </div>
+</div>`}
+function resonanceStep(){return `<div class="step active"><div class="step-eyebrow">Fase 2</div><h2 class="step-title">Ressonância pré-devolutiva</h2><p class="step-desc">Antes de ver o resultado, registre o que a pessoa já percebe sobre expressar e receber amor.</p><div class="input-group"><label>Como você percebe que expressa amor?</label><textarea id="resExpressar"></textarea></div><div class="input-group"><label>Onde você mais sente carência?</label><textarea id="resCarencia"></textarea></div><div class="input-group"><label>Contextos relacionais observados</label><input id="resRelContexts" placeholder="Ex.: casamento, família, liderança, amizade"></div><div class="input-group"><label>Pessoas próximas confirmariam sua linguagem principal?</label><select id="ecoPrimary"><option value="yes">Sim</option><option value="no">Não</option><option value="unsure">Não sei</option></select></div></div>`}
+function hydrateStep(step,a){
+ document.querySelectorAll('.choice-list,.context-grid').forEach(listEl=>{const scope=listEl.dataset.scope,field=listEl.dataset.field;const ans=scope==='meta'?a.meta:a[scope].answers;const cur=ans[field];listEl.querySelectorAll('[data-value]').forEach(el=>{if(el.dataset.value===cur)el.classList.add('selected');el.onclick=()=>{listEl.querySelectorAll('[data-value]').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');ans[field]=el.dataset.value;upsert(a)}})});
+ document.querySelectorAll('.scale-buttons').forEach(group=>{const scope=group.dataset.scope,key=group.dataset.key;const cur=a[scope].answers.c3?.[key]??0;group.querySelectorAll('.scale-btn').forEach(btn=>{if(+btn.dataset.value===cur)btn.classList.add('active');btn.onclick=()=>{group.querySelectorAll('.scale-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');a[scope].answers.c3=a[scope].answers.c3||{};a[scope].answers.c3[key]=+btn.dataset.value;upsert(a)}})});
+ if(step.includes('c2')){const scope=step.startsWith('m-')?'matit':'malca';const ans=a[scope].answers;
+   // Restaurar seleção nas choice-lists do dualStep
+   const pList=document.getElementById('c2Primary-'+scope);
+   const sList=document.getElementById('c2Secondary-'+scope);
+   if(pList){pList.querySelectorAll('.choice-item').forEach(el=>{el.classList.toggle('selected',el.dataset.value===ans.c2Primary)})}
+   if(sList){sList.querySelectorAll('.choice-item').forEach(el=>{el.classList.toggle('selected',el.dataset.value===ans.c2Secondary)})}
+ }
+ if(step.endsWith('nat')){const scope=step.startsWith('m-')?'matit':'malca';const ans=a[scope].answers; $('c3Natural').value=ans.c3Natural||'dispositional'; if($('c3Natural2'))$('c3Natural2').value=ans.c3Natural2||'undefined';}
+ if(step==='m-c5'){const ans=a.matit.answers;
+   ['axisActivation','axisMalleability'].forEach(id=>{document.querySelectorAll('#'+id+' .choice-item').forEach(el=>el.classList.toggle('selected',el.dataset.value===ans[id.replace('axis','axis')]))});
+   // Restaurar seleção
+   if(ans.axisActivation){const el=document.querySelector('#axisActivation [data-value="'+ans.axisActivation+'"]');if(el)el.classList.add('selected')}
+   if(ans.axisMalleability){const el=document.querySelector('#axisMalleability [data-value="'+ans.axisMalleability+'"]');if(el)el.classList.add('selected')}
+ }
+ if(step==='l-c5'){const ans=a.malca.answers;
+   if(ans.axisExpression){const el=document.querySelector('#axisExpression [data-value="'+ans.axisExpression+'"]');if(el)el.classList.add('selected')}
+   if(ans.axisNeed){const el=document.querySelector('#axisNeed [data-value="'+ans.axisNeed+'"]');if(el)el.classList.add('selected')}
+ }
+ if(step==='m-pecd'){const p=a.matit.answers.pecd||{};document.querySelectorAll('[id^="pecd_"]').forEach(el=>el.value=p[el.id.replace('pecd_','')]||'')}
+ if(step==='l-res'){const ans=a.malca.answers;$('resExpressar').value=ans.resExpressar||'';$('resCarencia').value=ans.resCarencia||'';$('resRelContexts').value=(ans.resRelContexts||[]).join(', ');$('ecoPrimary').value=ans.ecoPrimary||'unsure'}
+ if(step.endsWith('c4')){const scope=step.startsWith('m-')?'matit':'malca';const ans=a[scope].answers;if($('tie-check'))$('tie-check').checked=!!ans.c4Tie}
+ reorderDOMFromAnswers(step,a);
+}
+function reorderDOMFromAnswers(step,a){const rank=$('rank-list'); if(!rank)return; const scope=rank.dataset.scope,field=rank.dataset.field,codes=a[scope].answers[field]; if(codes&&codes.length) codes.forEach(c=>{const el=rank.querySelector(`[data-code="${c}"]`); if(el)rank.appendChild(el)}); updateRankNumbers()}
+function updateRankNumbers(){document.querySelectorAll('.rank-item').forEach((el,i)=>el.querySelector('.rank-number').textContent=i+1)}
+function moveRank(code,dir){const listEl=$('rank-list');const items=[...listEl.children];const idx=items.findIndex(x=>x.dataset.code===code);const ni=idx+dir;if(ni<0||ni>=items.length)return;if(dir<0)listEl.insertBefore(items[idx],items[ni]);else listEl.insertBefore(items[ni],items[idx]);updateRankNumbers();saveRank()}
+function saveRank(){const rank=$('rank-list'); if(!rank)return; const a=currentA(); const scope=rank.dataset.scope,field=rank.dataset.field; a[scope].answers[field]=[...rank.querySelectorAll('.rank-item')].map(x=>x.dataset.code); if($('tie-check')){a[scope].answers[field.replace('Order','Tie')]=$('tie-check').checked; a[scope].answers[field.replace('Order','TiedCodes')]=$('tie-check').checked?a[scope].answers[field].slice(0,2):[];} upsert(a)}
+function saveStep(){const a=currentA(),step=activeSteps[currentStepIndex]; saveRank(); if(step.includes('c2')){const scope=step.startsWith('m-')?'matit':'malca';
+   const pSel=document.querySelector('#c2Primary-'+scope+' .choice-item.selected');
+   const sSel=document.querySelector('#c2Secondary-'+scope+' .choice-item.selected');
+   a[scope].answers.c2Primary=pSel?.dataset.value||null;
+   a[scope].answers.c2Secondary=sSel?.dataset.value||null;
+ } if(step.endsWith('nat')){const scope=step.startsWith('m-')?'matit':'malca';a[scope].answers.c3Natural=$('c3Natural').value;if($('c3Natural2'))a[scope].answers.c3Natural2=$('c3Natural2').value;} if(step==='m-c5'){a.matit.answers.axisActivation=document.querySelector('#axisActivation .choice-item.selected')?.dataset.value||null;a.matit.answers.axisMalleability=document.querySelector('#axisMalleability .choice-item.selected')?.dataset.value||null} if(step==='l-c5'){a.malca.answers.axisExpression=document.querySelector('#axisExpression .choice-item.selected')?.dataset.value||null;a.malca.answers.axisNeed=document.querySelector('#axisNeed .choice-item.selected')?.dataset.value||null} if(step==='m-pecd'){a.matit.answers.pecd={};document.querySelectorAll('[id^="pecd_"]').forEach(el=>a.matit.answers.pecd[el.id.replace('pecd_','')]=el.value.trim())} if(step==='l-res'){a.malca.answers.resExpressar=$('resExpressar').value.trim();a.malca.answers.resCarencia=$('resCarencia').value.trim();a.malca.answers.resRelContexts=$('resRelContexts').value.split(',').map(x=>x.trim()).filter(Boolean);a.malca.answers.ecoPrimary=$('ecoPrimary').value} upsert(a)}
+function selectDual(el, listId) {
+  document.querySelectorAll('#'+listId+' .choice-item').forEach(i=>i.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function selectAxis(el, listId) {
+  document.querySelectorAll('#'+listId+' .choice-item').forEach(i=>i.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function nextStep(){saveStep(); if(activeSteps[currentStepIndex]==='finish'){finishAnalysis();return} currentStepIndex++;renderStep()} function prevStep(){saveStep(); if(currentStepIndex>0)currentStepIndex--;renderStep()}
+function computeMatit(a){const ans=a.matit.answers,mode=a.mode,ctx=a.meta.context;const ipt={S:0,C:0,M:0,F:0};const c1order=ans.c1Order||TEMP_CODES;[4,3,1,0].forEach((p,i)=>ipt[c1order[i]]+=p);if(ans.c2Primary)ipt[ans.c2Primary]+=5;if(ans.c2Secondary)ipt[ans.c2Secondary]+=2;if(ans.c4Tie&&ans.c4TiedCodes?.length===2){ans.c4TiedCodes.forEach(c=>ipt[c]+=3);const not=(ans.c4Order||TEMP_CODES).filter(c=>!ans.c4TiedCodes.includes(c));if(not[0])ipt[not[0]]+=2}else if(ans.c4Order){[4,2,0,0].forEach((p,i)=>ipt[ans.c4Order[i]]+=p)}const iptSorted=Object.entries(ipt).sort((a,b)=>b[1]-a[1]),primary=iptSorted[0][0],iptDiff=iptSorted[0][1]-iptSorted[1][1];let confidence=iptDiff>=4?'high':iptDiff>=2?'moderate':iptDiff>=1?'low':'inconclusive';const avoidanceDivergent=ans.c1Avoid&&ans.c1Avoid!==primary;if(ans.c1Avoid===primary&&confidence==='low')confidence='moderate';const ias={S:0,C:0,M:0,F:0};let secondary=null,iasSorted=[],aportClass=null;if(mode!=='quick'&&ans.c3){Object.entries(ans.c3).forEach(([k,v])=>ias[k.split('_')[0]]+=v);iasSorted=Object.entries(ias).filter(([k])=>k!==primary).sort((a,b)=>b[1]-a[1]);secondary=iasSorted[0]?.[0]||null;aportClass={dispositional:'Aporte disposicional',trained:'Competência treinada',contextual:'Adaptação contextual'}[ans.c3Natural]||'Indefinido'}let shadowCode=ans.c4Tie?ans.c4TiedCodes?.[0]:ans.c4Order?.[0];let shadowType='congruent';if(shadowCode&&shadowCode!==primary)shadowType=shadowCode===secondary?'aport':'contextual';const flags=[];if(avoidanceDivergent)flags.push({type:'yellow',text:'Evitação aponta temperamento diferente do primário — verificar coerência.'});if(ans.c2Primary&&ans.c2Primary!==primary&&ans.c2Primary!==iptSorted[1][0])flags.push({type:'yellow',text:'Reação de estresse diverge do primário e do segundo colocado.'});if(ans.c3Natural==='trained')flags.push({type:'yellow',text:'Aporte pode ser competência treinada, não disposicional.'});if(ans.c3Natural==='contextual')flags.push({type:'yellow',text:'Aporte pode ser adaptação contextual.'});if(ans.c4Eco==='no')flags.push({type:'yellow',text:'Confirmação ecológica negativa da sombra.'});if(shadowType==='contextual')flags.push({type:'yellow',text:'Sombra contextual detectada — investigar histórico e ambiente.'});if(ctx==='crisis')flags.push({type:'red',text:'Contexto de crise ativa — resultado provisório.'});if(confidence==='inconclusive')flags.push({type:'red',text:'Empate no IPT — perfil inconclusivo ou misto.'});const combo=secondary?MATIT_COMBOS[primary+secondary]:null;let profileType='dominant';if(secondary&&iptDiff<=1&&ias[secondary]>=7){let ev=0;if(c1order.slice(0,2).includes(secondary))ev++;if(ans.c2Primary===secondary||ans.c2Secondary===secondary)ev++;const c4top=ans.c4Order?.slice(0,2)||ans.c4TiedCodes||[];if(c4top.includes(secondary))ev++;profileType=ev>=2?'mixed':'strong_aport'}else if(confidence==='inconclusive')profileType='inconclusive';const activationMap={fast:'Rápida',slow:'Lenta',mixed:'Variável'};const malleabilityMap={rigid:'Baixa — mantém curso sob pressão',fluid:'Alta — adapta-se com facilidade',mixed:'Moderada — firme em alguns domínios, flexível em outros'};const measuredActivation=activationMap[ans.axisActivation]||null,measuredMalleability=malleabilityMap[ans.axisMalleability]||null;let measuredVector=null;if(ans.axisActivation&&ans.axisMalleability){const ak=ans.axisActivation,mk=ans.axisMalleability;if(ak==='fast'&&mk==='rigid')measuredVector='Avança contra — ativa rápido e mantém direção';else if(ak==='fast'&&mk==='fluid')measuredVector='Expande-se para fora — ativa rápido e se adapta ao ambiente';else if(ak==='slow'&&mk==='rigid')measuredVector='Recolhe-se para analisar — ativa devagar e aprofunda a impressão';else if(ak==='slow'&&mk==='fluid')measuredVector='Estabiliza para preservar — ativa devagar e dissolve a tensão';else measuredVector=TEMPS[primary].vector}const base=TEMPS[primary].axis;const axisModulated=!!(measuredActivation&&base&&!base.activation.startsWith(measuredActivation.split(' ')[0])||measuredMalleability&&base&&measuredMalleability.split(' — ')[0]!==base.malleability.split(' — ')[0]);return{primary,secondary,ipt,ias:mode==='quick'?null:ias,iptSorted,iasSorted,iptDiff,confidence,shadowCode,shadowType,flags,combo,aportClass,profileType,context:ctx,c1Avoid:ans.c1Avoid,ecological:ans.c4Eco,mode,pecd:ans.pecd||null,measuredActivation,measuredMalleability,measuredVector,axisModulated}}
+function computeMalca(a){const ans=a.malca.answers,mode=a.mode,ctx=a.meta.context;const ilp={PA:0,TQ:0,RP:0,AS:0,TF:0};const c1order=ans.c1Order||LANG_CODES;[4,2,0,0,0].forEach((p,i)=>ilp[c1order[i]]+=p);if(ans.c2Primary)ilp[ans.c2Primary]+=5;if(ans.c4Tie&&ans.c4TiedCodes?.length===2)ans.c4TiedCodes.forEach(c=>ilp[c]+=3);else if(ans.c4Order?.length)ilp[ans.c4Order[0]]+=4;const ilpSorted=Object.entries(ilp).sort((a,b)=>b[1]-a[1]),primary=ilpSorted[0][0],ilpDiff=ilpSorted[0][1]-ilpSorted[1][1];let confidence=ilpDiff>=4?'high':ilpDiff>=2?'moderate':ilpDiff>=1?'low':'inconclusive';const avoidanceUsed=!!ans.c1Avoid,avoidanceDivergent=avoidanceUsed&&ans.c1Avoid!==primary;if(avoidanceUsed&&ans.c1Avoid===primary&&confidence==='low')confidence='moderate';const ias={PA:0,TQ:0,RP:0,AS:0,TF:0};let secondary=null,iasSorted=[],aportClass=null,aportC2Candidate=null,aportC2Class=null;if(mode!=='quick'&&ans.c3){Object.entries(ans.c3).forEach(([k,v])=>ias[k.split('_')[0]]+=v);iasSorted=Object.entries(ias).filter(([k])=>k!==primary).sort((a,b)=>b[1]-a[1]);const cand1=iasSorted[0],cand2=iasSorted[1];const natMap={dispositional:'Aporte disposicional',trained:'Competência treinada',contextual:'Adaptação contextual',undefined:'Indefinido'};aportClass=natMap[ans.c3Natural]||'Indefinido';if(ans.c3Natural==='contextual'&&cand2){aportC2Candidate=cand2[0];aportC2Class=natMap[ans.c3Natural2]||'Indefinido';const diff=cand1[1]-cand2[1];if(aportC2Class==='Aporte disposicional'&&diff<=2){secondary=cand2[0];aportClass='Aporte disposicional'}else{secondary=cand2[0];aportClass=aportC2Class||'Competência relacional forte (candidato 2)'}}else secondary=cand1?.[0]||null;if(iasSorted.length>=2&&iasSorted[0][1]===iasSorted[1][1]){const tied=iasSorted.filter(([,v])=>v===iasSorted[0][1]).map(([k])=>k);if(ans.c2Secondary&&tied.includes(ans.c2Secondary))secondary=ans.c2Secondary;else if(ans.c4Order?.[1]&&tied.includes(ans.c4Order[1]))secondary=ans.c4Order[1];else tied.sort((a,b)=>(c1order.indexOf(a)??99)-(c1order.indexOf(b)??99)),secondary=tied[0]}}let shadowCode=ans.c4Tie?ans.c4TiedCodes?.[0]:ans.c4Order?.[0],shadowTied=!!ans.c4Tie;let shadowType='congruent';if(shadowTied&&ans.c4TiedCodes?.includes(primary)&&ans.c4TiedCodes?.includes(secondary||''))shadowType='dual_active';else if(shadowCode&&shadowCode!==primary)shadowType=shadowCode===secondary?'aport':'contextual';const flags=[];if(ctx==='crisis')flags.push({type:'red',text:'Crise relacional aguda — resultado provisório.'});if(ctx==='artificial')flags.push({type:'yellow',text:'Ambiente exigindo adaptação afetiva — naturalidade exige atenção.'});if(avoidanceDivergent)flags.push({type:'yellow',text:'Evitação/carência aponta linguagem diferente da primária.'});if(ans.c2Primary&&ans.c2Primary!==primary&&ans.c2Primary!==ilpSorted[1]?.[0])flags.push({type:'yellow',text:'Reação de carência diverge do primário e segundo colocado.'});if(aportClass==='Competência treinada')flags.push({type:'yellow',text:'Aporte pode ser competência treinada.'});if(aportClass==='Adaptação contextual')flags.push({type:'yellow',text:'Aporte candidato pode ser adaptação contextual.'});if(shadowType==='contextual')flags.push({type:'yellow',text:'Sombra contextual — investigar subtipo.'});if(confidence==='inconclusive')flags.push({type:'red',text:'Empate no ILP — resultado inconclusivo ou perfil misto.'});if(ans.ecoPrimary==='no')flags.push({type:'yellow',text:'Confirmação ecológica negativa da linguagem primária.'});const secondaryIAS=secondary?ias[secondary]:0;let aportForce='none';if(secondaryIAS>=7)aportForce='strong';else if(secondaryIAS>=4)aportForce='moderate';else if(secondaryIAS>=1)aportForce='light';const combo=secondary?MALCA_COMBOS[primary+'+'+secondary]:null;let profileType='dominant';if(ctx==='crisis'&&ilpDiff<3)profileType='provisional';else if(confidence==='inconclusive')profileType='inconclusive';else if(secondary&&ilpDiff<=1&&secondaryIAS>=7){let ev=0;if(c1order.slice(0,2).includes(secondary))ev++;if(ans.c2Primary===secondary||ans.c2Secondary===secondary)ev++;const c4top=ans.c4Order?.slice(0,2)||ans.c4TiedCodes||[];if(c4top.includes(secondary))ev++;if(ans.ecoPrimary==='yes')ev++;profileType=ev>=2?'mixed':'strong_aport'}else if(secondary&&secondaryIAS>=4)profileType='strong_aport';const expressionMap={giver:'Expressa mais do que percebe receber',receiver:'Percebe mais o que falta receber',balanced:'Equilibrado — expressa e percebe com facilidade'};const needMap={high:'Alta — ausência da linguagem gera impacto rápido',moderate:'Moderada — percebe a falta mas sustenta por um tempo',low:'Baixa — tolera ausência prolongada sem grandes impactos'};const measuredExpression=expressionMap[ans.axisExpression]||null,measuredNeed=needMap[ans.axisNeed]||null;let relationalProfile=null;if(ans.axisExpression&&ans.axisNeed){const e=ans.axisExpression,n=ans.axisNeed;const map={'giver_high':'Servidor com necessidade silenciosa — dá muito, ressente quando não recebe','giver_moderate':'Servidor estável — dá com consistência e sustenta bem períodos sem retorno','giver_low':'Servidor resiliente — dá amplamente e raramente entra em carência','receiver_high':'Alta sensibilidade afetiva — percebe facilmente quando amor está faltando e sente impacto rápido','receiver_moderate':'Sensível com equilíbrio — percebe a falta mas tem boa regulação emocional','receiver_low':'Sensível mas autônomo — percebe a falta porém sustenta bem por períodos longos','balanced_high':'Expressivo e dependente — flui bem na expressão mas sente muito a ausência de retorno','balanced_moderate':'Perfil relacional equilibrado — expressa e recebe com regulação adequada','balanced_low':'Expressivo e resiliente — dá e recebe bem, com alta tolerância à ausência'};relationalProfile=map[e+'_'+n]}return{primary,secondary,ilp,ias:mode==='quick'?null:ias,ilpSorted,iasSorted,ilpDiff,confidence,shadowCode,shadowType,shadowTied,flags,combo,aportClass,aportC2Candidate,aportC2Class,aportForce,profileType,context:ctx,avoidanceUsed,c1Avoid:ans.c1Avoid,ecoPrimary:ans.ecoPrimary,mode,resRelContexts:ans.resRelContexts||[],resExpressar:ans.resExpressar||'',resCarencia:ans.resCarencia||'',c2Secondary:ans.c2Secondary,measuredExpression,measuredNeed,relationalProfile,valScore:ans.valScore||null,valLabel:valLabel(ans.valScore)}}
+function valLabel(v){v=+v;if(v>=7)return'Alta validação';if(v>=4)return'Validação parcial';if(v>0)return'Resultado frágil';return''}
+function computeConvergence(m,l){const x=CROSS[m.primary+'+'+l.primary];const coh=(m.confidence==='high'?2:m.confidence==='moderate'?1:0)+(l.confidence==='high'?2:l.confidence==='moderate'?1:0);return{...x,key:m.primary+'+'+l.primary,coherence:coh>=4?'Alta coerência integrada':coh>=2?'Coerência moderada':'Coerência baixa — investigar qualitativamente'}}
+function finishAnalysis(){const a=currentA();const matit=computeMatit(a),malca=computeMalca(a),convergence=computeConvergence(matit,malca);a.result={matit,malca,convergence,prompt:''};a.result.prompt=buildPrompt(a);a.completed=true;upsert(a);viewResult(a.id)}
+function viewResult(id){currentAnalysisId=id;renderResult(getA(id));showScreen('result')}
+function pct(v,max){return Math.max(2,Math.min(100,Math.round((v||0)/max*100)))} function bars(obj,max,labels){if(!obj)return'<div class="note">Não aplicado no modo rápido.</div>';return `<div class="score-bars">${Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="score-row"><div class="score-label">${labels[k]}</div><div class="score-track"><div class="score-fill" style="width:${pct(v,max)}%"></div></div><div class="score-num">${v}</div></div>`).join('')}</div>`}
+function conf(c){return c==='high'?'Alta':c==='moderate'?'Moderada':c==='low'?'Baixa':'Inconclusiva'} function force(f){return {strong:'Forte',moderate:'Moderado',light:'Leve',none:'Nenhum'}[f]||f}
+function renderResult(a){const r=a.result,m=r.matit,l=r.malca,c=r.convergence;$('result-avatar').textContent=initials(a.name);$('result-name').textContent=a.name;$('result-date').textContent=new Date(a.createdAt).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});const t=TEMPS[m.primary],lang=LANGS[l.primary];$('result-body').innerHTML=`<div class="result-hero"><div class="result-hero-eyebrow">PERFIL v1.1.1 — Resultado integrado</div><div class="result-hero-title">${c.title}</div><div class="result-hero-meta"><span class="result-pill">${c.pattern}</span><span class="result-pill">${c.coherence}</span><span class="result-pill">MATIT: ${conf(m.confidence)}</span><span class="result-pill">MALCA: ${conf(l.confidence)}</span></div></div><div class="result-grid"><div class="result-card"><div class="result-card-label">Temperamento primário</div><div class="result-card-value">${t.name}</div><div class="result-card-sub">Perfil: ${m.profileType} • Aporte: ${m.secondary?TEMPS[m.secondary].short:'não definido'} • Sombra: ${m.shadowCode?TEMPS[m.shadowCode].short:'não definida'}</div></div><div class="result-card"><div class="result-card-label">Linguagem principal</div><div class="result-card-value">${lang.name}</div><div class="result-card-sub">Perfil: ${l.profileType} • Aporte: ${l.secondary?LANGS[l.secondary].short:'não definido'} (${force(l.aportForce)}) • Sombra: ${l.shadowCode?LANGS[l.shadowCode].short:'não definida'}</div></div></div><section class="result-section"><h3 class="result-section-title">🔀 Convergência cruzada 4×5</h3><div class="leitura-text"><strong>Leitura:</strong> ${c.reading}
+
+<strong>Tensão provável:</strong> ${c.tension}
+
+<strong>Disciplina formativa:</strong> ${c.discipline}</div></section><div class="result-grid"><section class="result-section"><h3 class="result-section-title">📊 IPT — MATIT</h3>${bars(m.ipt,13,TEMP_LABELS)}</section><section class="result-section"><h3 class="result-section-title">💬 ILP — MALCA</h3>${bars(l.ilp,13,LANG_LABELS)}</section></div><div class="result-grid"><section class="result-section"><h3 class="result-section-title">🧭 Eixos MATIT</h3><div class="leitura-text"><strong>Vetor base:</strong> ${t.vector}
+<strong>Ativação medida:</strong> ${m.measuredActivation||'não medida'}
+<strong>Maleabilidade medida:</strong> ${m.measuredMalleability||'não medida'}
+<strong>Vetor medido:</strong> ${m.measuredVector||'não medido'}
+<strong>Modulação:</strong> ${m.axisModulated?'Sim':'Não'}</div></section><section class="result-section"><h3 class="result-section-title">🤝 Eixos MALCA</h3><div class="leitura-text"><strong>Expressão:</strong> ${l.measuredExpression||'não medida'}
+<strong>Necessidade:</strong> ${l.measuredNeed||'não medida'}
+<strong>Perfil relacional:</strong> ${l.relationalProfile||'não medido'}</div></section></div><div class="result-grid"><section class="result-section"><h3 class="result-section-title">📈 IAS MATIT</h3>${bars(m.ias,9,TEMP_LABELS)}<div class="note">${m.aportClass||'Sem aporte calculado'}</div></section><section class="result-section"><h3 class="result-section-title">📈 IAS MALCA</h3>${bars(l.ias,9,LANG_LABELS)}<div class="note">${l.aportClass||'Sem aporte calculado'} • Força: ${force(l.aportForce)}</div>${l.combo?`<div class="leitura-text"><strong>${l.combo.func}:</strong> ${l.combo.profile}
+<strong>Tensão:</strong> ${l.combo.tension}
+<strong>Modulação:</strong> ${l.combo.mod}</div>`:''}</section></div><section class="result-section"><h3 class="result-section-title">⚠️ Flags e validações</h3>${[...m.flags,...l.flags].length?[...m.flags,...l.flags].map(f=>`<div class="flag-item flag-${f.type}">⚑ <span>${f.text}</span></div>`).join(''):'<div class="flag-item flag-none">✓ Nenhuma flag crítica gerada.</div>'}</section><section class="result-section"><h3 class="result-section-title">🌱 Vetores de crescimento</h3><div class="growth-arrow"><span class="growth-from">${t.shadowCore}</span><span>→</span><span class="growth-to">${t.virtue}</span></div><div class="growth-arrow"><span class="growth-from">${lang.shadowCore}</span><span>→</span><span class="growth-to">${lang.virtue}</span></div><div class="practice-item practice-behavioral">🧩 ${t.practices[0]} / ${lang.practices.behavioral}</div><div class="practice-item practice-relational">🤝 ${t.practices[1]} / ${lang.practices.relational}</div><div class="practice-item practice-spiritual">🙏 ${t.spiritual} / ${lang.practices.spiritual}</div></section><section class="result-section"><h3 class="result-section-title">✅ Validação pós-devolutiva MALCA</h3><div class="two-col"><div class="input-group"><label>Nota 1–10</label><input id="valScore" type="number" min="1" max="10" value="${l.valScore||''}"></div><div class="input-group"><label>Ajuste sugerido</label><input id="valAjuste" value="${a.malca.answers.valAjuste||''}"></div></div><div class="input-group"><label>O que encaixou?</label><textarea id="valEncaixou">${a.malca.answers.valEncaixou||''}</textarea></div><div class="input-group"><label>O que não encaixou?</label><textarea id="valNaoEncaixou">${a.malca.answers.valNaoEncaixou||''}</textarea></div><button class="btn-primary" onclick="savePostValidation()">Salvar validação</button></section><section class="result-section"><h3 class="result-section-title">🤖 Prompt pronto para laudo por IA</h3><div id="copy-box" class="copy-box">${escapeHTML(r.prompt)}</div><button class="btn-primary" onclick="copyPrompt()">Copiar prompt completo</button></section>`}
+function savePostValidation(){const a=currentA();a.malca.answers.valScore=+$('valScore').value||null;a.malca.answers.valEncaixou=$('valEncaixou').value.trim();a.malca.answers.valNaoEncaixou=$('valNaoEncaixou').value.trim();a.malca.answers.valAjuste=$('valAjuste').value.trim();a.result.malca=computeMalca(a);a.result.prompt=buildPrompt(a);upsert(a);renderResult(a);toast('Validação salva.')}
+function escapeHTML(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Copiado.')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copiado.')}} function copyPrompt(){copyText(currentA().result.prompt)}
+function downloadJSON(){const a=currentA();const blob=new Blob([JSON.stringify(a,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='PERFIL_v1_1_'+a.name.toLowerCase().replace(/\s+/g,'-')+'.json';link.click();URL.revokeObjectURL(url)}
+function buildPrompt(a){const r=a.result,m=r.matit,l=r.malca,c=r.convergence;return `Você é um assistente especializado em análise pastoral-formativa integrada com base no PERFIL v1.1.1 — Mapeamento Integrado de Temperamento e Linguagem de Amor.
+
+Tarefa: redigir um laudo profundo, auditável e acionável, sem tratar temperamento ou linguagem de amor como diagnóstico clínico, desculpa moral ou identidade definitiva.
+
+NOME: ${a.name}
+MODO: ${a.mode}
+CONTEXTO: ${a.meta.context}
+
+MATIT
+Primário: ${TEMPS[m.primary].name}
+Aporte secundário: ${m.secondary?TEMPS[m.secondary].name:'não definido'}
+ProfileType: ${m.profileType}
+Confiança: ${conf(m.confidence)}
+IPT: ${JSON.stringify(m.ipt)}
+IAS: ${JSON.stringify(m.ias)}
+Evitação: ${m.c1Avoid||'não informada'}
+Sombra: ${m.shadowCode?TEMPS[m.shadowCode].name:'não definida'} (${m.shadowType})
+Eixos medidos: ativação=${m.measuredActivation||'n/a'}, maleabilidade=${m.measuredMalleability||'n/a'}, vetor=${m.measuredVector||'n/a'}, modulado=${m.axisModulated}
+PECD: ${JSON.stringify(m.pecd)}
+Flags: ${JSON.stringify(m.flags)}
+
+MALCA
+Linguagem principal: ${LANGS[l.primary].name}
+Aporte afetivo: ${l.secondary?LANGS[l.secondary].name:'não definido'}
+Força do aporte: ${l.aportForce}
+ProfileType: ${l.profileType}
+Confiança: ${conf(l.confidence)}
+ILP: ${JSON.stringify(l.ilp)}
+IAS afetivo: ${JSON.stringify(l.ias)}
+Evitação/carência: ${l.c1Avoid||'não informada'}
+C2 secundária qualitativa: ${l.c2Secondary||'não informada'}
+Candidato 2 do aporte: ${l.aportC2Candidate||'n/a'} (${l.aportC2Class||'n/a'})
+Sombra afetiva: ${l.shadowCode?LANGS[l.shadowCode].name:'não definida'} (${l.shadowType})
+Eixos relacionais: expressão=${l.measuredExpression||'n/a'}, necessidade=${l.measuredNeed||'n/a'}, perfil=${l.relationalProfile||'n/a'}
+Ressonância: expressar=${l.resExpressar||'n/a'}, carência=${l.resCarencia||'n/a'}, contextos=${JSON.stringify(l.resRelContexts)}
+EcoPrimary: ${l.ecoPrimary||'n/a'}
+Validação pós-devolutiva: nota=${l.valScore||'n/a'} (${l.valLabel||'n/a'}), encaixou=${a.malca.answers.valEncaixou||'n/a'}, não encaixou=${a.malca.answers.valNaoEncaixou||'n/a'}, ajuste=${a.malca.answers.valAjuste||'n/a'}
+Flags: ${JSON.stringify(l.flags)}
+
+CONVERGÊNCIA CRUZADA
+Combinação: ${c.title}
+Padrão: ${c.pattern}
+Leitura: ${c.reading}
+Tensão: ${c.tension}
+Disciplina: ${c.discipline}
+Coerência: ${c.coherence}
+
+Estruture o laudo com: 1) síntese executiva; 2) leitura MATIT; 3) leitura MALCA; 4) convergência cruzada; 5) sombras e riscos; 6) aportes e modulações; 7) práticas comportamentais, relacionais e espirituais; 8) perguntas de aprofundamento; 9) nota pastoral final.`}
+renderHome();
+</script></body></html>
